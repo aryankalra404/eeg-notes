@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Say it out loud · EEG from zero</title>
+<meta name="description" content="Use plain words to make people understand, and proper words to show you know the field. The trick is the order: plain first, then the term.">
+<script>(d=>{const g=k=>{try{return JSON.parse(localStorage.getItem('eeg:'+k))}catch(e){}};for(const[k,x]of[['theme','auto'],['size','m'],['font','serif']]){const v=g(k);if(v&&v!==x)d.dataset[k]=v}if(g('focus')==='on')d.classList.add('focus')})(document.documentElement)</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4fa8'/%3E%3Cpath d='M3 17h5l3-9 5 17 4-13 3 5h6' fill='none' stroke='white' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+<script src="assets/widgets.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="side"></header>
+<main id="main">
+<p class="meta">Chapter 12 · about 35 minutes, and practise it standing up</p>
+<h1>Say it out loud</h1>
+<p class="lead">Use plain words to make people understand, and proper words to show you know the field. The trick is the order: plain first, then the term.</p>
+<div class="out"><p>After this chapter you can</p><ul><li>explain EEG in 10 seconds, 30 seconds and 2 minutes</li><li>change your explanation for an investor, a doctor and an engineer</li><li>avoid claims that an expert will tear apart</li><li>answer the ten hardest questions calmly</li></ul></div>
+<h2>Plain first, then proper</h2>
+<div class="tw"><table><thead><tr><th>Sounds weak</th><th>Also weak</th><th>Better</th></tr></thead><tbody><tr><td>"It's like a brain thing that reads the waves and stuff."</td><td>"We leverage multichannel electroencephalographic spectral biomarkers."</td><td>"We measure the brain's electrical rhythms from outside the head. The technique is called EEG, and hospitals have used it for decades."</td></tr></tbody></table></div>
+<p>The first loses the expert. The second loses everyone. The third gives a picture, then a name, then a reason to trust it.</p>
+<h2>Explain EEG at three lengths</h2>
+<p>Press "Cover and try" on each one, say it aloud, then check.</p>
+<div class="say"><h3>10 seconds</h3><p>"EEG picks up the brain's tiny electrical activity through sensors on the head. Nothing goes in. It only listens."</p></div>
+<div class="say"><h3>30 seconds</h3><p>"Brain cells communicate with electricity. When large groups act together, sensors on the scalp can pick it up, although it's tens of thousands of times weaker than a battery. That's EEG. It's non-invasive and very fast, down to milliseconds. The hard part is that blinks and muscles are often louder than the brain, so careful processing matters as much as the sensor."</p></div>
+<div class="say"><h3>2 minutes: the outline</h3><p>1. What it is: the brain's electrical rhythms, measured from outside.</p><p>2. Why it's useful: fast, safe, portable and much cheaper than a scanner.</p><p>3. Why it's hard: the signal is tiny, people differ, and eyes and muscles get in the way.</p><p>4. What we do about it: your own method, in one or two sentences.</p><p>5. How we know: tested on people the model had never seen, with your real numbers.</p><p>6. What we don't claim: one honest limit.</p></div>
+<p>Step 6 feels risky, but it makes the other five easier to believe.</p>
+<h2>Same fact, three listeners</h2>
+<p>The fact: <em>frontal theta rises with mental effort, on average.</em></p>
+<div class="tw wide"><table><thead><tr><th>Listener</th><th>What they care about</th><th>How you'd say it</th></tr></thead><tbody>
+<tr><td><strong>Investor</strong></td><td>Is it real, who needs it, can others copy it?</td><td>"There's a known brain rhythm that gets stronger when people work hard. It's been measured in dozens of studies. The difficulty is doing it reliably outside a lab, and that's our work."</td></tr>
+<tr><td><strong>Doctor</strong></td><td>Is it safe, does it hold for single patients, what does it miss?</td><td>"A meta-analysis of 24 studies found higher theta with workload, with a medium effect. That's a group finding. We don't use it to diagnose anyone."</td></tr>
+<tr><td><strong>Engineer</strong></td><td>Signal, noise, method, test</td><td>"Four to eight hertz power at the frontal channels, log scaled, 4-second windows. The main risks are eye activity in the same band and differences between people, so we validate by subject."</td></tr>
+<tr><td><strong>Your family</strong></td><td>What does it do?</td><td>"It can notice some signs that your brain is working harder. It can't hear your thoughts."</td></tr></tbody></table></div>
+<p><strong>An analogy helps, if you also say where it breaks.</strong> "It's like listening to a stadium from outside: you hear the crowd roar, not one person's conversation." Then add: "With more microphones you can guess which side is louder, but never who said what."</p>
+<h2>Upgrade your words</h2>
+<div class="tw"><table><thead><tr><th>Instead of</th><th>Say</th></tr></thead><tbody>
+<tr><td>brain waves</td><td>EEG rhythms, or oscillations</td></tr><tr><td>sensor spots</td><td>electrode positions in the 10-20 system</td></tr><tr><td>noise from blinking</td><td>ocular artifacts</td></tr><tr><td>noise from the jaw</td><td>muscle, or EMG, artifacts</td></tr><tr><td>cleaning the data</td><td>preprocessing and artifact removal</td></tr><tr><td>cutting it up</td><td>segmenting into windows, or epochs</td></tr><tr><td>tested on new people</td><td>subject-independent validation</td></tr><tr><td>fair accuracy</td><td>balanced accuracy</td></tr><tr><td>we're fairly sure</td><td>the 95% confidence interval is Y to Z</td></tr><tr><td>it follows one person over time</td><td>within-subject change from baseline</td></tr><tr><td>the order was mixed</td><td>the conditions were counterbalanced</td></tr><tr><td>we tried it on a few people first</td><td>we ran a pilot</td></tr></tbody></table></div>
+<p><strong>Say these correctly.</strong> Electroencephalography: e-LEK-tro-en-SEF-a-LOG-ra-fee. Theta: THAY-ta or THEE-ta, both fine. Mastoid: MAS-toyd. Riemannian: ree-MAHN-ee-an. Artifact is American spelling and artefact is British, so pick one.</p>
+<h2>Claims: safe, risky and wrong</h2>
+<div class="tw wide"><table><thead><tr><th>Wrong or risky</th><th>Why</th><th>Safer</th></tr></thead><tbody>
+<tr><td>"It reads your mind."</td><td>EEG shows broad states</td><td>"It measures patterns linked with states such as drowsiness."</td></tr>
+<tr><td>"It diagnoses depression."</td><td>Diagnosis is a medical claim. It needs clinical evidence and usually approval. No single EEG number is an accepted test for depression</td><td>"We are studying whether it can support a clinician's assessment." Only if you are</td></tr>
+<tr><td>"98% accurate."</td><td>On whom? Split how?</td><td>Balanced accuracy, number of people, interval, new people or not</td></tr>
+<tr><td>"Clinically proven."</td><td>Needs a proper clinical study of <em>your</em> device</td><td>"Based on published research. Our own validation is planned."</td></tr>
+<tr><td>"Medical grade."</td><td>It has no single agreed meaning, and can suggest an approval you don't have</td><td>Give the measured specification, such as noise in µV</td></tr>
+<tr><td>"High beta means stress."</td><td>One band has many causes, muscle included</td><td>"We look at a combination of signals over time."</td></tr>
+<tr><td>"Our AI removes all noise."</td><td>Nothing does</td><td>"We reduce eye and muscle activity, and we measure what's left."</td></tr></tbody></table></div>
+<p>Rules about health claims depend on the country and on your exact wording. Have someone qualified in medical device regulation read your website and slides before you publish them.</p>
+<div class="qc"><p>Quick check: An investor says: "So basically it detects stress?" Which answer is best?</p><ul><li>"Yes, exactly, with very high accuracy."<i>It's quick and it can destroy your credibility in the next meeting with an expert.</i></li><li>"No, that's scientifically impossible."<i>Too strong. Some stress effects are real on average.</i></li><li data-ok>"It measures signals that change under stress, but other things change them too. So we combine several and compare you with yourself."<i>True, understandable, and it shows you know the weak point.</i></li></ul></div>
+<h2>Ten hard questions</h2>
+<p>Say your answer out loud before you open each one. Use only the parts that are true for you.</p>
+<details class="q"><summary>"How do you know it's brain and not eye movement?"</summary><div>"Good question, that's the main risk in EEG. Eye signals are often larger than brain signals at the front of the head. We record them, reduce them, and check what a model can do with the eye signal alone." If you haven't done that yet, say it's the next test.</div></details>
+<details class="q"><summary>"Why should I trust a headset with so few sensors?"</summary><div>"It depends on the question. Few sensors can't tell you exactly where activity comes from. They can follow known patterns at chosen positions. We compare with a larger system to see what we lose."</div></details>
+<details class="q"><summary>"Other companies claim over 95%. Why is yours lower?"</summary><div>"Ask how they split their data. If the same people are in training and testing, scores rise a lot. In one published comparison, accuracy fell from 99.8% to 53% when the test used new people. Ours is measured on new people."</div></details>
+<details class="q"><summary>"Everyone's brain is different. How can one model work?"</summary><div>"That's true, and it's the hardest part. There are two routes: train on many people, or compare each person with their own baseline. The second asks a simpler question: has this person changed?"</div></details>
+<details class="q"><summary>"Is it safe?"</summary><div>"EEG is passive. It records and doesn't stimulate." Then talk about your device's real electrical safety testing. Passive measurement doesn't make a device safe by itself: the battery, charging and insulation matter too.</div></details>
+<details class="q"><summary>"What happens to people's brain data?"</summary><div>Say where it's stored, who can see it, how consent works and how someone deletes it. If you haven't decided yet, decide before you pitch.</div></details>
+<details class="q"><summary>"Isn't this pseudoscience, like those brain-training gadgets?"</summary><div>"The suspicion is fair, because many products overclaim. EEG itself is standard in epilepsy and sleep medicine. What matters is the claim, and we only make ones we've tested."</div></details>
+<details class="q"><summary>"Why not just use a smartwatch?"</summary><div>"For heart rate and sleep timing, a watch is often enough. EEG adds direct information from the brain, such as drowsiness or deep sleep. Where a watch does the job, we'd say so."</div></details>
+<details class="q"><summary>"How many people have you tested?"</summary><div>Give the exact number, even if it's small. "Twelve so far. It's a pilot, so it shows that the method runs, and not that the effect is proven."</div></details>
+<details class="q"><summary>You don't know the answer.</summary><div>"I don't know. I'll check and send it to you." Write it down and do it. Guessing in front of an expert costs far more.</div></details>
+<h2>Show, don't tell</h2>
+<p>A live demo can be the best minute of your pitch. Choose one that nearly always works:</p>
+<ol><li>Put the headset on someone beforehand, with good contact.</li><li>Ask them to blink. Everyone sees the huge bump. "That's the problem we deal with."</li><li>Ask them to close their eyes. Alpha appears at the back. "And that's the brain."</li></ol>
+<p>Have a screen recording ready in case the wireless connection fails. It will fail at the worst moment at least once.</p>
+<h2>A 15-minute practice plan</h2>
+<ol><li>Say the 30-second version out loud three times. Record the third.</li><li>Listen back. Did you use a term without explaining it?</li><li>Draw three <a href="glossary.html">flashcards</a> and explain each in one plain sentence.</li><li>Answer two hard questions from this page without looking.</li><li>Explain one figure from these notes to a friend who knows nothing about EEG. If they can repeat it, you understand it.</li></ol>
+<div class="say"><h3>A sentence to keep</h3><p>"EEG is a real signal with real limits. Our job is to be clear about both."</p></div>
+<div class="recap"><h2>One-minute recap</h2><ul><li>Picture first, term second, reason third.</li><li>Fit the same fact to the listener without changing the truth.</li><li>Give numbers with people and range.</li><li>One honest limit makes everything else more believable.</li><li>"I don't know, I'll check" is a strong answer.</li></ul></div>
+<h2>Sources</h2><ol class="src"><li>Brookshire G et al. (2024), for the 99.8% to 53.0% figure. <a href="https://doi.org/10.3389/fnins.2024.1373515">doi</a></li><li>Chikhi S et al. (2022), for theta and workload. <a href="https://doi.org/10.1111/psyp.14009">doi</a></li><li>The other facts are sourced in the earlier chapters. The suggested answers and the advice on wording are my own guidance, not legal advice.</li></ol>
+<noscript><p>The moving figures and chapter menu need JavaScript.</p></noscript>
+</main>
+</div>
+</body>
+</html>

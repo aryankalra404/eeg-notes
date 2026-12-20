@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Filtering, windows and ICA · EEG from zero</title>
 <meta name="description" content="Cleaning is a trade. Every step removes some noise and risks removing some brain. The skill is to do just enough, and to write down exactly what you did.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a6a70'/%3E%3Cpath d='M3 17h5l3-9 5 17 4-13 3 5h6' fill='none' stroke='white' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>(d=>{const g=k=>{try{return JSON.parse(localStorage.getItem('eeg:'+k))}catch(e){}};for(const[k,x]of[['theme','auto'],['size','m'],['font','serif']]){const v=g(k);if(v&&v!==x)d.dataset[k]=v}if(g('focus')==='on')d.classList.add('focus')})(document.documentElement)</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4fa8'/%3E%3Cpath d='M3 17h5l3-9 5 17 4-13 3 5h6' fill='none' stroke='white' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/site.js" defer></script>
 <script src="assets/widgets.js" defer></script>
@@ -15,60 +16,116 @@
 <div class="shell">
 <header class="side"></header>
 <main id="main">
-<p class="meta">Chapter 5 · about 30 minutes with the figures and questions</p>
+<p class="meta">Chapter 5 · about 45 minutes with the figures and questions</p>
 <h1>Filtering, windows and ICA</h1>
 <p class="lead">Cleaning is a trade. Every step removes some noise and risks removing some brain. The skill is to do just enough, and to write down exactly what you did.</p>
-
+<div class="out"><p>After this chapter you can</p><ul><li>put the cleaning steps in a sensible order</li><li>choose a filter and explain what it can't do</li><li>explain ICA to a beginner, and name its limits with few channels</li><li>run a complete cleaning script in Python</li></ul></div>
 <h2>The usual order</h2>
-<figure><ol class="flow"><li><b>Look</b>Scroll through the raw data</li><li><b>Filter</b>Remove drift and very fast noise</li><li><b>Bad channels</b>Find loose or dead ones</li><li><b>Re-reference</b>If you need to</li><li><b>ICA</b>Separate out blinks</li><li><b>Cut</b>Make windows</li><li><b>Reject</b>Drop the worst ones</li></ol><figcaption>Together this is called <strong>preprocessing</strong>, and the whole chain is a <strong>pipeline</strong>. Orders vary between labs, so always report yours.</figcaption></figure>
-
+<figure><p class="ft">A typical cleaning chain</p><ol class="flow"><li><b>Look</b>Scroll through the raw data</li><li><b>Filter</b>Remove drift and very fast noise</li><li><b>Bad channels</b>Find loose or dead ones</li><li><b>Re-reference</b>If you need to</li><li><b>ICA</b>Separate out blinks</li><li><b>Cut</b>Make windows</li><li><b>Reject</b>Drop the worst ones</li></ol><figcaption>Orders vary between labs, so always report yours.</figcaption></figure>
+<div class="t"><p>Step 1 is the one beginners skip. <mark>Always look at the raw lines first.</mark> Five minutes of scrolling tells you more than any automatic score.</p><aside class="mn"><p><b>Preprocessing</b>Everything you do to the signal before the real analysis.</p><p><b>Pipeline</b>The whole chain of steps, run the same way on every file.</p></aside></div>
 <h2>Filters</h2>
 <p>A <strong>filter</strong> lets some frequencies pass and weakens others, like the bass and treble knobs on a speaker.</p>
-<figure><p class="ft">Try the filters <span class="sim">Simulated</span></p><div data-w="filter"></div><figcaption>This recording has slow drift, an alpha rhythm and 50 Hz hum. Press "A common setup", then push the high-pass up to 5 Hz and see how much slow activity you lose.</figcaption></figure>
+<figure><p class="ft">Try the filters <span class="sim">simulated</span></p><div data-w="filter"></div><figcaption>This recording has slow drift, an alpha rhythm and 50 Hz hum. Press "A common setup", then push the high-pass up to 5 Hz and see how much slow activity you lose.</figcaption></figure>
 <div class="pairs"><div class="pair"><div><b>Plain words</b>Keeps fast, removes slow drift</div><div><b>Proper term</b><strong>High-pass filter</strong>Often set between 0.1 and 1 Hz.</div></div>
-<div class="pair"><div><b>Plain words</b>Keeps slow, removes fast noise</div><div><b>Proper term</b><strong>Low-pass filter</strong>Often set around 30 to 45 Hz.</div></div>
-<div class="pair"><div><b>Plain words</b>Both together</div><div><b>Proper term</b><strong>Band-pass filter</strong>For example 1 to 40 Hz.</div></div>
-<div class="pair"><div><b>Plain words</b>Removes one narrow spot</div><div><b>Proper term</b><strong>Notch filter</strong>50 or 60 Hz, for mains hum.</div></div></div>
-<p>Names confuse people here. <em>High-pass</em> means "the high ones pass".</p>
-<p><strong>Filters are not free.</strong> They can smear events in time, change wave shapes and create ripples near sharp changes. Review papers recommend reporting the filter's details, and filtering no more than you need [1]. A filter also can't separate blink from theta, because they share the same frequencies. That needs a different tool.</p>
-
+<div class="pair"><div>Keeps slow, removes fast noise</div><div><strong>Low-pass filter</strong>Often set around 30 to 45 Hz.</div></div>
+<div class="pair"><div>Both together</div><div><strong>Band-pass filter</strong>For example 1 to 40 Hz.</div></div>
+<div class="pair"><div>Removes one narrow spot</div><div><strong>Notch filter</strong>50 or 60 Hz, for mains hum.</div></div></div>
+<p>The names confuse people. <em>High-pass</em> means "the high ones pass". The frequency where a filter starts to bite is its <strong>cut-off</strong>, and no filter cuts off like a knife: there's always a slope.</p>
+<h3>Filters are not free</h3>
+<ul><li><strong>They can't separate things that share a frequency.</strong> Blinks and theta overlap, so a filter strong enough to remove blinks removes theta too.</li><li><strong>They can move or distort waves.</strong> A sharp filter creates ripples near sudden changes, and these can look like real brain waves [1].</li><li><strong>They need time around each point.</strong> Near the start and end of the data the result is unreliable. This is an <strong>edge effect</strong>.</li></ul>
+<p>So <mark>filter the whole recording first, and cut it into windows afterwards.</mark> If you filter each short window alone, every window gets its own bad edges.</p>
+<h3>Live filters are different</h3>
+<div class="t"><p>When you analyse a file, the computer can run the filter forwards and then backwards. The delays cancel, so peaks stay in place. A live headset can't look into the future. Its filter must add a delay, and stronger filtering means a longer one.</p><aside class="mn"><p><b>Zero-phase filter</b>Uses data before and after each point. No delay. Only for recorded files.</p><p><b>Causal filter</b>Uses only the past. Works live, but delays the signal.</p></aside></div>
+<p>Remember this when you build something in real time: a method that works on files may behave differently live.</p>
+<h2>Re-referencing and bad channels</h2>
+<p>Find bad channels <em>before</em> you compute an average reference. One broken channel would otherwise spread into all the others, as chapter 2 showed. Then either leave the bad channel out for everyone or interpolate it, and report how many you touched.</p>
 <h2>ICA: separating mixed sources</h2>
-<p>Imagine three friends talking at once, recorded by three microphones around the room. Each microphone hears a different mix. If the voices are independent, maths can work backwards and recover each voice. This is the <strong>cocktail party problem</strong>.</p>
-<p>In EEG the voices are brain rhythms, blinks and muscles. The microphones are electrodes. The method is <strong>independent component analysis (ICA)</strong>.</p>
-<figure><p class="ft">Remove a blink with ICA <span class="sim">Simulated</span></p><div data-w="ica"></div><figcaption>The data are made up, but a real ICA runs in your browser here. It never sees the original sources. Find the blink part, untick it, and compare the forehead before and after.</figcaption></figure>
-<p>What ICA does, in three steps:</p>
-<ol><li>It finds <strong>components</strong>: hidden signals that are as independent as possible.</li><li>You, or a tool such as ICLabel [2], decide which components are eye or muscle.</li><li>You remove those and rebuild the channels from the rest.</li></ol>
+<div class="t"><p>Imagine three friends talking at once, recorded by three microphones around the room. Each microphone hears a different mix. If the voices are independent, maths can work backwards and recover each voice. In EEG the voices are brain rhythms, blinks and muscles, and the microphones are electrodes.</p><aside class="mn"><p><b>Independent component analysis (ICA)</b>Splits mixed channels into hidden signals that are as independent as possible.</p><p><b>Component</b>One of those hidden signals. It has a time course and a map showing which electrodes it reaches.</p></aside></div>
+<figure><p class="ft">Remove a blink with ICA <span class="sim">simulated</span></p><div data-w="ica"></div><figcaption>The data are made up, but a real ICA runs in your browser here. It never sees the original sources. Find the blink part, untick it, and compare the forehead before and after.</figcaption></figure>
+<p>It works in three steps:</p>
+<ol><li>ICA finds the components.</li><li>You, or a tool, decide which components are eye or muscle. The tool <strong>ICLabel</strong> sorts each one into brain, muscle, eye, heart, line noise, channel noise or other, with a probability [2].</li><li>You remove those and rebuild the channels from the rest.</li></ol>
+<h3>How to recognise an eye component</h3>
+<div class="tw"><table><thead><tr><th>Look at</th><th>Eye</th><th>Muscle</th><th>Brain</th></tr></thead><tbody><tr><td><strong>Map</strong></td><td>Strong at the forehead, smooth</td><td>One small spot at the edge of the head</td><td>Smooth, like one source inside the head</td></tr><tr><td><strong>Time course</strong></td><td>Rare tall bumps, or steps</td><td>Dense and spiky</td><td>Ongoing waves</td></tr><tr><td><strong>Spectrum</strong></td><td>Mostly very low</td><td>Flat or rising above 20 Hz</td><td>Falling slope with a bump, often at 10 Hz</td></tr></tbody></table></div>
 <h3>The rules people forget</h3>
-<ul><li><strong>You can't get more components than channels.</strong> With 14 channels you get at most 14 parts. With 4 channels you get 4, which is often too few to pull brain and eye apart cleanly.</li><li><strong>Filter first.</strong> One study of 21 people found that a high-pass between 1 and 2 Hz before ICA gave consistently good results [3].</li><li><strong>It needs enough data.</strong> Minutes, not seconds.</li><li><strong>Order and sign mean nothing.</strong> Part 1 isn't more important than part 3, and a component may come out upside down.</li><li><strong>A removed component can contain brain.</strong> The split is rarely perfect.</li></ul>
-<div class="pairs"><div class="pair"><div><b>Plain words</b>Working out how much eye signal is in each channel and subtracting it</div><div><b>Proper term</b><strong>EOG regression</strong>Simple, and it works with few channels, but it needs an eye channel and can subtract some brain too.</div></div>
-<div class="pair"><div><b>Plain words</b>Repairing bursts that are much bigger than the person's clean data</div><div><b>Proper term</b><strong>Artifact subspace reconstruction (ASR)</strong></div></div></div>
-
+<div class="t"><ul><li><strong>You can't get more components than channels.</strong> With 14 channels you get at most 14 parts. With 4 channels you get 4, which is often too few to pull brain and eye apart cleanly.</li><li><strong>Re-referencing to the average costs one.</strong> Afterwards 14 channels contain only 13 independent signals, so ask for 13 components.</li><li><strong>Filter first.</strong> One study of 21 people found that a high-pass between 1 and 2 Hz before ICA gave consistently good results [3].</li><li><strong>It needs enough data.</strong> Minutes, not seconds.</li><li><strong>Order and sign mean nothing.</strong> Part 1 isn't more important than part 3, and a component may come out upside down.</li><li><strong>A removed component can contain brain.</strong> The split is rarely perfect.</li></ul><aside class="mn"><p><b>Rank</b>How many truly independent signals the data contain. Average reference and interpolation both lower it.</p></aside></div>
+<div class="vid" data-yt="kWAjhXr7pT4" data-len="6:35"><div class="cap"><strong>ICA applied to EEG: What is ICA?</strong><p>From the team behind EEGLAB, the best-known ICA software for EEG. It's part 1 of a series, and the rest goes deeper if you want it.</p></div></div>
+<h3>When ICA isn't the right tool</h3>
+<div class="tw"><table><thead><tr><th>Method</th><th>Idea</th><th>Good and bad</th></tr></thead><tbody><tr><td><strong>EOG regression</strong></td><td>Record the eye, work out how much of it is in each channel, subtract that</td><td>Simple and works with few channels. Needs an eye channel, and subtracts some brain too.</td></tr><tr><td><strong>ASR</strong> (artifact subspace reconstruction)</td><td>Learn what clean data looks like, then repair bursts that are much bigger</td><td>Can run live. Depends on a clean sample and a chosen limit.</td></tr><tr><td><strong>Rejection</strong></td><td>Throw the bad piece away</td><td>Honest and simple. You lose data.</td></tr></tbody></table></div>
+<div class="qc"><p>Quick check: You have a 4-channel headset and blinks in every channel. Which plan is most realistic?</p><ul><li>Run ICA and delete the two worst components<i>Two of four components is half your data, and brain and eye are probably mixed in both.</i></li><li data-ok>Record the eyes as well, and regress them out or drop the affected pieces<i>With few channels, extra information about the eyes helps more than ICA.</i></li><li>Use a stronger notch filter<i>A notch removes one narrow frequency, such as 50 Hz. Blinks are slow and broad.</i></li></ul></div>
 <h2>Windows</h2>
 <p>A model can't take in a ten-minute recording at once, so you cut it into short pieces called <strong>windows</strong>, <strong>segments</strong> or <strong>epochs</strong>.</p>
-<figure><p class="ft">Cut a recording into windows <span class="sim">Simulated</span></p><div data-w="windows"></div></figure>
+<figure><p class="ft">Cut a recording into windows <span class="sim">simulated</span></p><div data-w="windows"></div><figcaption>Change both sliders and watch the number of windows.</figcaption></figure>
 <ul><li><strong>Longer windows</strong> give finer frequency detail and steadier numbers, but react slowly.</li><li><strong>Shorter windows</strong> react fast, but each is noisier.</li><li><strong>Overlap</strong> gives you more windows, but not more information.</li></ul>
-<div class="ex"><h3>Worked example: how many windows?</h3><p>You have 60 seconds at 128 Hz, with 4-second windows and 50% overlap.</p><div class="formula">samples per window = 4 × 128 = 512<br>step = 4 × (1 − 0.5) = 2 s<br>windows = (60 − 4) ÷ 2 + 1 = 29</div><p>You have 29 windows, but still only one minute from one person. Chapter 7 shows why that difference matters so much.</p></div>
-
-<h2>Rejecting bad pieces</h2>
+<div class="ex"><h3>Worked example: how many windows?</h3><p>You have 60 seconds at 128 Hz, with 4-second windows and 50% overlap.</p>
+<div class="formula">samples per window = 4 × 128 = 512<br>step = 4 × (1 − 0.5) = 2 s<br>windows = (60 − 4) ÷ 2 + 1 = 29</div>
+<p>You have 29 windows, but still only one minute from one person. Chapter 7 shows why that difference matters so much.</p></div>
+<div class="t"><p>For ERPs you cut around events instead, for example from 0.2 seconds before a beep to 0.8 seconds after. Then you subtract the average of the part before the beep, so every trial starts from zero.</p><aside class="mn"><p><b>Baseline correction</b>Subtracting the average of a quiet period just before the event.</p></aside></div>
+<h3>Rejecting bad pieces</h3>
 <p>Sometimes the honest choice is to throw a window away. A common rule is to reject windows where the voltage passes a limit, such as 100 µV. Two habits keep this fair:</p>
-<ul><li>Use the same rule for every condition, chosen before you see results.</li><li>Report how many you dropped, per condition. If one condition loses 40% and the other 5%, that is a finding you must explain.</li></ul>
+<ul><li>Use the same rule for every condition, chosen before you see results.</li><li>Report how many you dropped, per condition. If one condition loses 40% and the other 5%, that's a finding you must explain.</li></ul>
+<h2>The whole thing in Python</h2>
+<p><strong>MNE-Python</strong> is the standard free library for EEG in Python [4]. This script does everything above on one EDF file from a 14-channel headset. The comments say which section each step belongs to.</p>
+<pre><code>import mne
+import numpy as np
 
+# Load and keep only the EEG channels
+names = ["AF3", "F7", "F3", "FC5", "T7", "P7", "O1",
+         "O2", "P8", "T8", "FC6", "F4", "F8", "AF4"]
+raw = mne.io.read_raw_edf("my_recording.edf", preload=True)
+raw.pick(names)
+raw.set_channel_types({n: "eeg" for n in names})
+raw.set_montage("standard_1020")
+
+# Look first. Click a channel name to mark it as bad
+raw.plot(duration=10, scalings=dict(eeg=80e-6), block=True)
+
+# Filter the whole recording
+raw.filter(l_freq=1.0, h_freq=40.0)
+
+# ICA: find and remove eye components
+good = len(names) - len(raw.info["bads"])
+ica = mne.preprocessing.ICA(n_components=good,
+                            random_state=0, max_iter="auto")
+ica.fit(raw)
+eye_parts, scores = ica.find_bads_eog(raw, ch_name=["AF3", "AF4"])
+ica.plot_components()          # check the maps yourself
+print("Eye components:", eye_parts)
+ica.exclude = eye_parts
+clean = ica.apply(raw.copy())
+
+# Windows of 4 s with 2 s overlap, then drop the worst
+epochs = mne.make_fixed_length_epochs(clean, duration=4.0,
+                                      overlap=2.0, preload=True)
+before = len(epochs)
+epochs.drop_bad(reject=dict(eeg=100e-6))     # 100 µV, peak to peak
+print("Kept", len(epochs), "of", before)
+
+# Log band power: one row per window
+psd = epochs.compute_psd(method="welch", fmin=1, fmax=40, n_fft=256)
+power, freqs = psd.get_data(return_freqs=True)
+bands = {"delta": (1, 4), "theta": (4, 8), "alpha": (8, 13), "beta": (13, 30)}
+features = []
+for low, high in bands.values():
+    inside = (freqs &gt;= low) &amp; (freqs &lt; high)
+    features.append(np.log10(power[:, :, inside].mean(axis=2)))
+X = np.concatenate(features, axis=1)
+print(X.shape)                 # windows, channels x bands</code></pre>
+<p>Three things to know before you trust it:</p>
+<ul><li>MNE works in <strong>volts</strong>. 100 µV is <code>100e-6</code>. If your numbers look a million times too big, the file's units were read wrongly.</li><li>There's no eye channel here, so the script uses AF3 and AF4 as a stand-in. They also contain frontal brain activity, which is why you check the maps yourself.</li><li>"Peak to peak" means the highest point minus the lowest point in the window, not the distance from zero.</li></ul>
 <h2>Is more cleaning better?</h2>
-<p>Not always. Delorme (2023) compared automated pipelines on three public collections. Apart from high-pass filtering and fixing bad channels, most automatic corrections did not help, and some made results worse. Automatic ICA rejection did not reliably improve them [4].</p>
-<p><strong>This is debated.</strong> That study measured how clearly brain responses to events showed up. It did not ask whether a classifier was secretly using blinks. If that is your worry, removing eye activity can still be the right test, even when the score drops.</p>
-
-<div class="say"><h3>Say it in a pitch</h3><p>"We clean the signal in fixed, documented steps: filtering, artifact handling and quality checks. The same steps run on every person."</p><p class="careful">If asked "do you use ICA?", a strong answer mentions its limit: "ICA needs enough channels. With few sensors we also record the eyes directly."  Say that only if it describes your system.</p></div>
-
-<h2>Common mistakes</h2><div class="oops"><ul><li>Filtering each short window instead of the whole recording, which creates edge effects in every window.</li><li>Setting cleaning rules after seeing which ones give better accuracy.</li><li>Expecting a notch filter to remove blinks.</li><li>Running ICA on four channels and calling the result artifact-free.</li><li>Fitting cleaning or scaling steps on all data, including the test people.</li></ul></div>
-
+<p>Not always. Delorme (2023) compared automated pipelines on three public collections. Apart from high-pass filtering and fixing bad channels, most automatic corrections did not help, and some made results worse. Automatic ICA rejection did not reliably improve them [5].</p>
+<p><strong>This is debated.</strong> That study measured how clearly brain responses to events showed up. It did not ask whether a classifier was secretly using blinks. If that's your worry, removing eye activity can still be the right test, even when the score drops.</p>
+<p>A sensible middle road: clean lightly, keep the raw file untouched, and report your result both with and without the strong cleaning.</p>
+<div class="say"><h3>Say it in a pitch</h3><p>"We clean the signal in fixed, documented steps: filtering, artifact handling and quality checks. The same steps run on every person."</p><p class="careful">If asked "do you use ICA?", a strong answer mentions its limit: "ICA needs enough channels. With few sensors we also record the eyes directly." Say that only if it describes your system.</p></div>
+<h2>Common mistakes</h2><div class="oops"><ul><li>Filtering each short window instead of the whole recording.</li><li>Setting cleaning rules after seeing which ones give better accuracy.</li><li>Expecting a notch filter to remove blinks.</li><li>Running ICA on four channels and calling the result artifact-free.</li><li>Fitting cleaning or scaling steps on all data, including the test people.</li><li>Saving the cleaned file over the raw one.</li></ul></div>
+<div class="recap"><h2>One-minute recap</h2><ul><li>Look, filter, fix channels, separate eyes, cut, reject. Same steps for everyone.</li><li>Filters separate by frequency only, so they can't remove blinks without hurting theta.</li><li>ICA works like separating voices at a party. It needs many channels, minutes of data and a 1 to 2 Hz high-pass.</li><li>Overlapping windows are not new evidence.</li><li>Keep the raw file, and write down every setting.</li></ul></div>
 <h2>Test yourself</h2>
 <details class="q"><summary>What does a 1 to 40 Hz band-pass do?</summary><div>It keeps activity from 1 to 40 Hz. Slow drift below 1 Hz and fast noise above 40 Hz are strongly reduced.</div></details>
-<details class="q"><summary>Why can't a filter remove blinks without harming theta?</summary><div>They share the same frequencies. A filter separates by frequency only, so it would remove both.</div></details>
 <details class="q"><summary>Explain ICA to someone who knows no maths.</summary><div>Several voices are recorded by several microphones. ICA works out the separate voices from the mixes. In EEG you can then mute the blink voice and rebuild the rest.</div></details>
+<details class="q"><summary>Why can a live system not use a zero-phase filter?</summary><div>It would need data from the future. A live filter uses only the past, so it always adds some delay.</div></details>
 <details class="q"><summary>120 seconds, 2-second windows, no overlap. How many windows, and how many samples each at 256 Hz?</summary><div>60 windows of 512 samples.</div></details>
 <details class="q"><summary>Accuracy falls after you remove eye components. Is the cleaning bad?</summary><div>Not necessarily. Either the cleaning removed brain signal too, or the model had been using the eyes. You need more tests to tell which.</div></details>
-
-<h2>Sources</h2><ol class="src"><li>de Cheveigné A, Nelken I (2019). Filters: when, why, and how (not) to use them. <em>Neuron</em>. <a href="https://doi.org/10.1016/j.neuron.2019.02.039">doi</a> (abstract read)</li><li>Pion-Tonachini L, Kreutz-Delgado K, Makeig S (2019). ICLabel. <em>NeuroImage</em>. <a href="https://doi.org/10.1016/j.neuroimage.2019.05.026">doi</a> (abstract read)</li><li>Winkler I et al. (2015). On the influence of high-pass filtering on ICA-based artifact reduction in EEG-ERP. <em>IEEE EMBC</em>. <a href="https://doi.org/10.1109/embc.2015.7319296">doi</a> (abstract read)</li><li>Delorme A (2023). EEG is better left alone. <em>Sci Rep</em>. <a href="https://doi.org/10.1038/s41598-023-27528-0">doi</a> (abstract read, free paper)</li><li>Jiang X, Bian GB, Tian Z (2019). Removal of artifacts from EEG signals: a review. <em>Sensors</em>. <a href="https://doi.org/10.3390/s19050987">doi</a>. Free overview of the methods.</li></ol>
+<h2>Sources</h2><ol class="src"><li>de Cheveigné A, Nelken I (2019). Filters: when, why, and how (not) to use them. <em>Neuron</em>. <a href="https://doi.org/10.1016/j.neuron.2019.02.039">doi</a> (abstract read)</li><li>Pion-Tonachini L, Kreutz-Delgado K, Makeig S (2019). ICLabel. <em>NeuroImage</em>. <a href="https://doi.org/10.1016/j.neuroimage.2019.05.026">doi</a> (abstract read)</li><li>Winkler I et al. (2015). On the influence of high-pass filtering on ICA-based artifact reduction in EEG-ERP. <em>IEEE EMBC</em>. <a href="https://doi.org/10.1109/embc.2015.7319296">doi</a> (abstract read)</li><li>Gramfort A et al. (2013). MEG and EEG data analysis with MNE-Python. <em>Front Neurosci</em>. <a href="https://doi.org/10.3389/fnins.2013.00267">doi</a> (abstract read). Tutorials: <a href="https://mne.tools/stable/auto_tutorials/index.html">mne.tools</a>. The script was tested with MNE 1.12 on a simulated 14-channel recording.</li><li>Delorme A (2023). EEG is better left alone. <em>Sci Rep</em>. <a href="https://doi.org/10.1038/s41598-023-27528-0">doi</a> (abstract read, free paper)</li><li>Jiang X, Bian GB, Tian Z (2019). Removal of artifacts from EEG signals: a review. <em>Sensors</em>. <a href="https://doi.org/10.3390/s19050987">doi</a>. Free overview of the methods.</li><li>Delorme A, Makeig S (2023). On ICA and rank deficiency after re-referencing and interpolation. <em>Front Neuroimaging</em>. <a href="https://doi.org/10.3389/fnimg.2023.1331404">doi</a></li></ol>
 <noscript><p>The moving figures and chapter menu need JavaScript.</p></noscript>
 </main>
 </div>

@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Glossary and flashcards · EEG from zero</title>
 <meta name="description" content="Learn each term in both directions. Plain words help you explain it. The proper term helps you read papers and answer experts.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a6a70'/%3E%3Cpath d='M3 17h5l3-9 5 17 4-13 3 5h6' fill='none' stroke='white' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>(d=>{const g=k=>{try{return JSON.parse(localStorage.getItem('eeg:'+k))}catch(e){}};for(const[k,x]of[['theme','auto'],['size','m'],['font','serif']]){const v=g(k);if(v&&v!==x)d.dataset[k]=v}if(g('focus')==='on')d.classList.add('focus')})(document.documentElement)</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4fa8'/%3E%3Cpath d='M3 17h5l3-9 5 17 4-13 3 5h6' fill='none' stroke='white' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/site.js" defer></script>
 <script src="assets/widgets.js" defer></script>
@@ -15,7 +16,7 @@
 <div class="shell">
 <header class="side"></header>
 <main id="main">
-<p class="meta">78 terms</p><h1>Glossary and flashcards</h1>
+<p class="meta">125 terms</p><h1>Glossary and flashcards</h1>
 <p class="lead">Learn each term in both directions. Plain words help you explain it. The proper term helps you read papers and answer experts.</p>
 <h2>Flashcards</h2><div data-w="cards"></div>
 <h2>All terms</h2><div data-w="search"></div><div class="tw wide"><table id="terms"><thead><tr><th>Term</th><th>Plain words</th><th>Proper definition</th><th>Ch.</th></tr></thead><tbody>
@@ -52,6 +53,15 @@
 <tr><td><strong>Aliasing</strong></td><td>A fast wave pretending to be slow</td><td>Spectral folding from undersampling</td><td><a href="03-frequency-bands.html">3</a></td></tr>
 <tr><td><strong>ERP</strong></td><td>The average brain response to an event</td><td>Event-related potential</td><td><a href="03-frequency-bands.html">3</a></td></tr>
 <tr><td><strong>P300</strong></td><td>A bump about a third of a second after something important</td><td>Positive ERP component near 300 ms</td><td><a href="03-frequency-bands.html">3</a></td></tr>
+<tr><td><strong>Phase</strong></td><td>Where in its cycle a wave is</td><td>Position within one cycle, in degrees or radians</td><td><a href="03-frequency-bands.html">3</a></td></tr>
+<tr><td><strong>Decibel (dB)</strong></td><td>A fair scale for comparing two powers</td><td>10 times the base-10 logarithm of a power ratio</td><td><a href="03-frequency-bands.html">3</a></td></tr>
+<tr><td><strong>Spectrogram</strong></td><td>A picture of rhythms over time</td><td>Time-frequency representation of power</td><td><a href="03-frequency-bands.html">3</a></td></tr>
+<tr><td><strong>Mu rhythm</strong></td><td>An alpha-speed wave over the movement areas that drops when you move</td><td>8 to 13 Hz sensorimotor rhythm</td><td><a href="03-frequency-bands.html">3</a></td></tr>
+<tr><td><strong>ERD / ERS</strong></td><td>A rhythm getting weaker or stronger around an event</td><td>Event-related desynchronisation or synchronisation</td><td><a href="03-frequency-bands.html">3</a></td></tr>
+<tr><td><strong>SSVEP</strong></td><td>The brain following a flickering light</td><td>Steady-state visually evoked potential</td><td><a href="03-frequency-bands.html">3</a></td></tr>
+<tr><td><strong>MMN</strong></td><td>A small response to a sound that breaks a pattern</td><td>Mismatch negativity</td><td><a href="03-frequency-bands.html">3</a></td></tr>
+<tr><td><strong>Individual alpha frequency</strong></td><td>The speed of your own alpha</td><td>Peak alpha frequency of one person</td><td><a href="03-frequency-bands.html">3</a></td></tr>
+<tr><td><strong>Coherence</strong></td><td>How closely two channels share a rhythm</td><td>Frequency-specific linear association between signals</td><td><a href="03-frequency-bands.html">3</a></td></tr>
 <tr><td><strong>Artifact</strong></td><td>Signal that didn't come from the brain</td><td>Non-neural contamination</td><td><a href="04-artifacts.html">4</a></td></tr>
 <tr><td><strong>EOG</strong></td><td>Electrical signal from the eyes</td><td>Electrooculogram</td><td><a href="04-artifacts.html">4</a></td></tr>
 <tr><td><strong>EMG</strong></td><td>Electrical signal from muscles</td><td>Electromyogram</td><td><a href="04-artifacts.html">4</a></td></tr>
@@ -59,6 +69,7 @@
 <tr><td><strong>Saccade</strong></td><td>A quick jump of the eyes</td><td>Rapid conjugate eye movement</td><td><a href="04-artifacts.html">4</a></td></tr>
 <tr><td><strong>Mains (line) noise</strong></td><td>Buzz from the power supply</td><td>50 or 60 Hz interference</td><td><a href="04-artifacts.html">4</a></td></tr>
 <tr><td><strong>Confound</strong></td><td>A hidden difference that could explain your result</td><td>Variable associated with both condition and outcome</td><td><a href="04-artifacts.html">4</a></td></tr>
+<tr><td><strong>Electrode pop</strong></td><td>A sudden jump on one channel</td><td>Abrupt change in contact potential</td><td><a href="04-artifacts.html">4</a></td></tr>
 <tr><td><strong>Preprocessing</strong></td><td>Cleaning and preparing the data</td><td>The pipeline before feature extraction</td><td><a href="05-cleaning.html">5</a></td></tr>
 <tr><td><strong>High-pass filter</strong></td><td>Removes slow drift</td><td>Attenuates below the cut-off</td><td><a href="05-cleaning.html">5</a></td></tr>
 <tr><td><strong>Low-pass filter</strong></td><td>Removes fast noise</td><td>Attenuates above the cut-off</td><td><a href="05-cleaning.html">5</a></td></tr>
@@ -66,6 +77,12 @@
 <tr><td><strong>ICA</strong></td><td>Splitting a mixture back into its separate voices</td><td>Independent component analysis, a blind source separation method</td><td><a href="05-cleaning.html">5</a></td></tr>
 <tr><td><strong>EOG regression</strong></td><td>Subtracting the eye part from each channel</td><td>Regression-based ocular correction</td><td><a href="05-cleaning.html">5</a></td></tr>
 <tr><td><strong>Window (epoch)</strong></td><td>A short piece of the recording</td><td>Fixed-length data segment</td><td><a href="05-cleaning.html">5</a></td></tr>
+<tr><td><strong>Zero-phase filter</strong></td><td>A filter that doesn't shift waves in time, for recorded files only</td><td>Non-causal, forward-backward or symmetric filter</td><td><a href="05-cleaning.html">5</a></td></tr>
+<tr><td><strong>Causal filter</strong></td><td>A live filter that uses only the past and adds delay</td><td>Filter depending on present and past samples</td><td><a href="05-cleaning.html">5</a></td></tr>
+<tr><td><strong>Rank</strong></td><td>How many truly separate signals there are</td><td>Number of linearly independent channels</td><td><a href="05-cleaning.html">5</a></td></tr>
+<tr><td><strong>ICLabel</strong></td><td>A tool that names ICA parts</td><td>Automated independent component classifier</td><td><a href="05-cleaning.html">5</a></td></tr>
+<tr><td><strong>Baseline correction</strong></td><td>Setting the moment before an event to zero</td><td>Subtracting the mean pre-stimulus voltage</td><td><a href="05-cleaning.html">5</a></td></tr>
+<tr><td><strong>ASR</strong></td><td>Repairing sudden bursts of noise</td><td>Artifact subspace reconstruction</td><td><a href="05-cleaning.html">5</a></td></tr>
 <tr><td><strong>Feature</strong></td><td>A number that describes the window</td><td>Input variable for a model</td><td><a href="06-features-models.html">6</a></td></tr>
 <tr><td><strong>Classifier</strong></td><td>A learned rule that picks a group</td><td>Model mapping features to class labels</td><td><a href="06-features-models.html">6</a></td></tr>
 <tr><td><strong>Covariance</strong></td><td>How two channels move together</td><td>Second-order statistic between channels</td><td><a href="06-features-models.html">6</a></td></tr>
@@ -77,11 +94,19 @@
 <tr><td><strong>Baseline</strong></td><td>A simple method to beat, or a person's own starting level</td><td>Reference model, or reference recording</td><td><a href="06-features-models.html">6</a></td></tr>
 <tr><td><strong>Calibration</strong></td><td>A short recording to adjust to one person</td><td>Subject-specific model adaptation</td><td><a href="06-features-models.html">6</a></td></tr>
 <tr><td><strong>Ablation</strong></td><td>Removing a part to see if it mattered</td><td>Systematic component-removal experiment</td><td><a href="06-features-models.html">6</a></td></tr>
+<tr><td><strong>Label</strong></td><td>The right answer attached to an example</td><td>Target class or value</td><td><a href="06-features-models.html">6</a></td></tr>
+<tr><td><strong>Regularisation</strong></td><td>A penalty for complicated rules</td><td>Constraint on model complexity</td><td><a href="06-features-models.html">6</a></td></tr>
+<tr><td><strong>Hyperparameter</strong></td><td>A setting you choose before training</td><td>Parameter not learned from the data</td><td><a href="06-features-models.html">6</a></td></tr>
+<tr><td><strong>Transfer learning</strong></td><td>Reusing what was learned elsewhere</td><td>Adapting a model across subjects, tasks or datasets</td><td><a href="06-features-models.html">6</a></td></tr>
+<tr><td><strong>Data augmentation</strong></td><td>Making changed copies of training examples</td><td>Synthetic expansion of the training set</td><td><a href="06-features-models.html">6</a></td></tr>
+<tr><td><strong>Foundation model</strong></td><td>A large model trained on lots of data, then adapted</td><td>Pre-trained general-purpose model</td><td><a href="06-features-models.html">6</a></td></tr>
 <tr><td><strong>Training, validation and test sets</strong></td><td>Study material, practice exam, final exam</td><td>Disjoint data partitions</td><td><a href="07-fair-testing.html">7</a></td></tr>
 <tr><td><strong>Data leakage</strong></td><td>Test information sneaking into training</td><td>Violation of train-test independence</td><td><a href="07-fair-testing.html">7</a></td></tr>
 <tr><td><strong>Subject-independent</strong></td><td>Tested on people the model has never seen</td><td>Subject-wise split</td><td><a href="07-fair-testing.html">7</a></td></tr>
 <tr><td><strong>Cross-validation</strong></td><td>Each group takes a turn as the test</td><td>K-fold resampling evaluation</td><td><a href="07-fair-testing.html">7</a></td></tr>
 <tr><td><strong>LOSO</strong></td><td>Test on one person, train on the rest</td><td>Leave-one-subject-out cross-validation</td><td><a href="07-fair-testing.html">7</a></td></tr>
+<tr><td><strong>Nested cross-validation</strong></td><td>An inner test to choose settings, an outer test to judge</td><td>Two-level resampling for tuning and evaluation</td><td><a href="07-fair-testing.html">7</a></td></tr>
+<tr><td><strong>Pseudo-replication</strong></td><td>Counting windows as if they were people</td><td>Treating dependent samples as independent</td><td><a href="07-fair-testing.html">7</a></td></tr>
 <tr><td><strong>Accuracy</strong></td><td>Share of answers that are right</td><td>Correct predictions over all predictions</td><td><a href="08-reading-results.html">8</a></td></tr>
 <tr><td><strong>Balanced accuracy</strong></td><td>Average of the score in each class</td><td>Mean per-class recall</td><td><a href="08-reading-results.html">8</a></td></tr>
 <tr><td><strong>Sensitivity</strong></td><td>Share of real yes cases caught</td><td>True positive rate, or recall</td><td><a href="08-reading-results.html">8</a></td></tr>
@@ -93,10 +118,33 @@
 <tr><td><strong>Confidence interval</strong></td><td>A believable range for the true value</td><td>Interval from a procedure that covers the true value 95% of the time</td><td><a href="08-reading-results.html">8</a></td></tr>
 <tr><td><strong>Effect size</strong></td><td>How big the difference is</td><td>Standardised magnitude, such as Cohen's d or Hedges' g</td><td><a href="08-reading-results.html">8</a></td></tr>
 <tr><td><strong>Multiple comparisons</strong></td><td>Testing many things until one looks good by luck</td><td>Family-wise error inflation; use Holm or Bonferroni</td><td><a href="08-reading-results.html">8</a></td></tr>
-<tr><td><strong>Contact quality (CQ)</strong></td><td>Whether the sensor touches well</td><td>Emotiv's impedance-based indicator</td><td><a href="09-epoc-x.html">9</a></td></tr>
-<tr><td><strong>EEG quality (EQ)</strong></td><td>Whether the signal looks usable</td><td>Emotiv's combined score of contact and signal checks</td><td><a href="09-epoc-x.html">9</a></td></tr>
-<tr><td><strong>EDF</strong></td><td>A common file format for EEG</td><td>European Data Format</td><td><a href="09-epoc-x.html">9</a></td></tr>
-<tr><td><strong>Lab Streaming Layer</strong></td><td>Shares live data between programs with matched timing</td><td>LSL, a protocol for synchronised streaming</td><td><a href="09-epoc-x.html">9</a></td></tr>
+<tr><td><strong>Confusion matrix</strong></td><td>A table of right and wrong answers</td><td>Cross-tabulation of true and predicted classes</td><td><a href="08-reading-results.html">8</a></td></tr>
+<tr><td><strong>Prevalence</strong></td><td>How common a condition is</td><td>Proportion of a population with the condition</td><td><a href="08-reading-results.html">8</a></td></tr>
+<tr><td><strong>Permutation test</strong></td><td>Shuffling labels to see what luck gives</td><td>Non-parametric test using label exchange</td><td><a href="08-reading-results.html">8</a></td></tr>
+<tr><td><strong>Bootstrap</strong></td><td>Redrawing from your own data to see how much a result moves</td><td>Resampling with replacement</td><td><a href="08-reading-results.html">8</a></td></tr>
+<tr><td><strong>Statistical power</strong></td><td>The chance of finding an effect that is there</td><td>1 minus the type II error rate</td><td><a href="08-reading-results.html">8</a></td></tr>
+<tr><td><strong>Biomarker</strong></td><td>A measurable sign of a state or illness</td><td>Objectively measured indicator of a biological process</td><td><a href="09-mental-states.html">9</a></td></tr>
+<tr><td><strong>Reverse inference</strong></td><td>Guessing the cause from a sign with many causes</td><td>Inferring a mental state from brain activity</td><td><a href="09-mental-states.html">9</a></td></tr>
+<tr><td><strong>Ground truth</strong></td><td>The label you treat as correct</td><td>Reference standard</td><td><a href="09-mental-states.html">9</a></td></tr>
+<tr><td><strong>Sleep spindle</strong></td><td>A short burst of waves in light sleep</td><td>11 to 16 Hz burst typical of stage N2</td><td><a href="09-mental-states.html">9</a></td></tr>
+<tr><td><strong>K-complex</strong></td><td>One big slow wave in light sleep</td><td>High-amplitude biphasic wave of stage N2</td><td><a href="09-mental-states.html">9</a></td></tr>
+<tr><td><strong>REM</strong></td><td>Dream-rich sleep with quick eye movement</td><td>Rapid eye movement sleep, stage R</td><td><a href="09-mental-states.html">9</a></td></tr>
+<tr><td><strong>Frontal alpha asymmetry</strong></td><td>Left against right alpha at the forehead</td><td>Difference in log alpha between homologous frontal sites</td><td><a href="09-mental-states.html">9</a></td></tr>
+<tr><td><strong>NASA-TLX</strong></td><td>A questionnaire about effort</td><td>Task Load Index, a subjective workload scale</td><td><a href="09-mental-states.html">9</a></td></tr>
+<tr><td><strong>Sham control</strong></td><td>A convincing fake treatment</td><td>Placebo condition for a procedure</td><td><a href="09-mental-states.html">9</a></td></tr>
+<tr><td><strong>Counterbalancing</strong></td><td>Mixing the order so slow changes cancel</td><td>Balanced assignment of condition order</td><td><a href="10-planning-a-study.html">10</a></td></tr>
+<tr><td><strong>Within-subject</strong></td><td>The same people do everything</td><td>Repeated-measures design</td><td><a href="10-planning-a-study.html">10</a></td></tr>
+<tr><td><strong>Between-subject</strong></td><td>Different groups do different things</td><td>Independent-groups design</td><td><a href="10-planning-a-study.html">10</a></td></tr>
+<tr><td><strong>Informed consent</strong></td><td>Agreeing freely after knowing what happens</td><td>Voluntary, documented agreement to take part</td><td><a href="10-planning-a-study.html">10</a></td></tr>
+<tr><td><strong>Pilot</strong></td><td>A small first try of the method</td><td>Feasibility study</td><td><a href="10-planning-a-study.html">10</a></td></tr>
+<tr><td><strong>Preregistration</strong></td><td>Writing the plan down before seeing data</td><td>Time-stamped analysis plan</td><td><a href="10-planning-a-study.html">10</a></td></tr>
+<tr><td><strong>BIDS</strong></td><td>A standard way to name and sort brain data</td><td>Brain Imaging Data Structure</td><td><a href="10-planning-a-study.html">10</a></td></tr>
+<tr><td><strong>Contact quality (CQ)</strong></td><td>Whether the sensor touches well</td><td>Emotiv's impedance-based indicator</td><td><a href="11-epoc-x.html">11</a></td></tr>
+<tr><td><strong>EEG quality (EQ)</strong></td><td>Whether the signal looks usable</td><td>Emotiv's combined score of contact and signal checks</td><td><a href="11-epoc-x.html">11</a></td></tr>
+<tr><td><strong>EDF</strong></td><td>A common file format for EEG</td><td>European Data Format</td><td><a href="11-epoc-x.html">11</a></td></tr>
+<tr><td><strong>Lab Streaming Layer</strong></td><td>Shares live data between programs with matched timing</td><td>LSL, a protocol for synchronised streaming</td><td><a href="11-epoc-x.html">11</a></td></tr>
+<tr><td><strong>Salt bridge</strong></td><td>Liquid joining two sensors</td><td>Low-resistance path between electrodes</td><td><a href="11-epoc-x.html">11</a></td></tr>
+<tr><td><strong>Event marker</strong></td><td>A note in the recording that says what happened</td><td>Time-stamped trigger</td><td><a href="11-epoc-x.html">11</a></td></tr>
 </tbody></table></div>
 <noscript><p>The moving figures and chapter menu need JavaScript.</p></noscript>
 </main>

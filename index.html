@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EEG from zero</title>
 <meta name="description" content="Study notes for someone who has never done EEG and wants to use it for real. Each idea comes in plain words first, then the proper term, then a line you can say out loud.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a6a70'/%3E%3Cpath d='M3 17h5l3-9 5 17 4-13 3 5h6' fill='none' stroke='white' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>(d=>{const g=k=>{try{return JSON.parse(localStorage.getItem('eeg:'+k))}catch(e){}};for(const[k,x]of[['theme','auto'],['size','m'],['font','serif']]){const v=g(k);if(v&&v!==x)d.dataset[k]=v}if(g('focus')==='on')d.classList.add('focus')})(document.documentElement)</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4fa8'/%3E%3Cpath d='M3 17h5l3-9 5 17 4-13 3 5h6' fill='none' stroke='white' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/site.js" defer></script>
 <script src="assets/widgets.js" defer></script>
@@ -17,15 +18,23 @@
 <main id="main">
 <h1>EEG from zero</h1>
 <p class="lead">Study notes for someone who has never done EEG and wants to use it for real. Each idea comes in plain words first, then the proper term, then a line you can say out loud.</p>
-<figure><p class="ft">What an EEG recording looks like <span class="sim">Simulated</span></p><div data-w="hero"></div><figcaption>Each line is one sensor. By chapter 5 you'll know why these lines differ, what could be fake in them, and how to clean them.</figcaption></figure>
-<p><a class="btn main" href="01-what-eeg-measures.html">Start chapter 1</a></p>
-<h2>Chapters</h2><ul class="toc"></ul>
+<figure><p class="ft">What an EEG recording looks like <span class="sim">simulated</span></p><div data-w="hero"></div><figcaption>Each line is one sensor. By chapter 5 you'll know why these lines differ, what could be fake in them, and how to clean them.</figcaption></figure>
+<p><a class="btn main" id="go" href="01-what-eeg-measures.html">Start chapter 1</a></p>
+<h2>Chapters</h2>
+<ul class="toc"></ul>
 <h2>How to study with this</h2>
-<ol><li><strong>One chapter at a time</strong>, in order. Each takes about 20 to 30 minutes if you play with every figure and answer the questions.</li><li><strong>Answer the five questions before opening them.</strong> Say the answer out loud. Trying to remember teaches you more than reading again.</li><li><strong>Press "Revise later"</strong> on anything you missed. It appears in the list below. Redo it after two days, then after a week.</li><li><strong>Before a pitch</strong>, go through chapter 10 and ten flashcards.</li></ol>
-<p>Short on time? Read chapters 1, 4, 7 and 10 first.</p>
-<h2>Your revision list</h2><div id="revise"></div><p class="meta">Saved only in this browser.</p>
+<ol><li><strong>One chapter at a time</strong>, in order. Plan 35 to 60 minutes for each, with a break in the middle of the long ones.</li><li><strong>Read once, play with every figure, then answer the questions</strong> before you open the answers. Say them out loud. Trying to remember teaches you more than reading again [1].</li><li><strong>Press "Revise later"</strong> on anything you missed. It appears in the list below. Redo it after two days, then after a week.</li><li><strong>Keep a paper notebook.</strong> Copy the one-minute recap of each chapter in your own words.</li></ol>
+<p>The right margin holds the proper terms. Boxes called "Go deeper" are optional, so skip them the first time.</p>
+<p><strong>Short on time before a pitch?</strong> Read chapters 1, 4, 7, 9 and 12. <strong>Recording tomorrow?</strong> Read 2, 4, 10 and 11.</p>
+<h3>Light or dark?</h3>
+<p>Both are built in. Press <strong>Aa</strong> to switch, change the text size or choose another font. Use light in a bright room, because studies on reading generally find that dark text on a light page is read a little better [2]. Use dark in a dim room or late in the evening if it feels more comfortable.</p>
+<h2>Your revision list</h2>
+<div id="revise"></div>
+<p class="meta">Saved only in this browser.</p>
 <h2>How far to trust these notes</h2>
-<p>Every chapter lists its sources. Where it says "abstract read", only the paper's summary was checked, not the full text. Moving figures use made-up signals and are marked "Simulated". Before you cite a fact in a paper or on a slide, open the original source and cite that, not this page. These notes are for learning and are not medical advice.</p>
+<p>Every chapter lists its sources. Where it says "abstract read", only the paper's summary was checked and not the full text. Figures marked "simulated" use made-up signals. Photos and recordings name their authors. Before you cite a fact in a paper or on a slide, open the original source and cite that, not this page.</p>
+<p>These notes are for learning. They are not medical advice and not connected with Emotiv.</p>
+<h2>Sources</h2><ol class="src"><li>Gereau & Mulligan (2026), on retrieval practice. <a href="https://doi.org/10.1037/xlm0001634">doi</a> (abstract read)</li><li>Piepenbrock C et al. (2013). Positive display polarity is advantageous for both younger and older adults. <em>Ergonomics</em>. <a href="https://doi.org/10.1080/00140139.2013.790485">doi</a> (abstract read)</li></ol>
 <noscript><p>The moving figures and chapter menu need JavaScript.</p></noscript>
 </main>
 </div>

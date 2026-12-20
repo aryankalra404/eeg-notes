@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Emotiv EPOC X · EEG from zero</title>
+<meta name="description" content="This is the owner's guide for your headset: what each part does, how to get a good signal, how to get your data out, what it can't do, and how to fix common problems.">
+<script>(d=>{const g=k=>{try{return JSON.parse(localStorage.getItem('eeg:'+k))}catch(e){}};for(const[k,x]of[['theme','auto'],['size','m'],['font','serif']]){const v=g(k);if(v&&v!==x)d.dataset[k]=v}if(g('focus')==='on')d.classList.add('focus')})(document.documentElement)</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4fa8'/%3E%3Cpath d='M3 17h5l3-9 5 17 4-13 3 5h6' fill='none' stroke='white' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+<script src="assets/widgets.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="side"></header>
+<main id="main">
+<p class="meta">Chapter 11 · about 60 minutes to read, or use it as a manual while you record</p>
+<h1>Your Emotiv EPOC X</h1>
+<p class="lead">This is the owner's guide for your headset: what each part does, how to get a good signal, how to get your data out, what it can't do, and how to fix common problems.</p>
+<div class="out"><p>After this chapter you can</p><ul><li>fit the headset and get good contact on all sensors</li><li>choose the right settings before a study and keep them fixed</li><li>record, export and open a file in Python</li><li>check in two minutes whether a recording is usable</li><li>say honestly what this headset is and isn't good for</li></ul></div>
+<h2>Meet the headset</h2>
+<figure><p class="ft">The parts</p><div class="ph"><span class="lab"><img src="img/epoc-plus.png" alt="A black headset with a wide headband and thin curved arms, each ending in a round sensor with a white felt pad." width="600" height="381" loading="lazy"><svg viewBox="0 0 600 381" aria-hidden="true"><g fill="#1d4fa8" stroke="#fff" stroke-width="2.5"><circle cx="300" cy="313" r="15"/><circle cx="352" cy="226" r="15"/><circle cx="186" cy="182" r="15"/><circle cx="290" cy="150" r="15"/><circle cx="540" cy="352" r="15"/></g><g font-size="19" font-weight="700" text-anchor="middle" style="--ink:#fff"><text x="300" y="320">1</text><text x="352" y="233">2</text><text x="186" y="189">3</text><text x="290" y="157">4</text><text x="540" y="359">5</text></g></svg></span></div>
+<ol><li><strong>Headband.</strong> Holds the electronics and battery. On the EPOC X it can rotate, so it sits on top of the head or at the back.</li><li><strong>Arm.</strong> Thin and springy. It presses each sensor onto the head. Bend it gently.</li><li><strong>Sensor.</strong> A small cup with a silver/silver chloride contact inside.</li><li><strong>Felt pad.</strong> The white part. Soaked in salt water, it connects your skin to the metal.</li><li><strong>Status light.</strong> White means on and charged enough.</li></ol>
+<figcaption>This picture shows the EPOC+, the model before yours. The arms and sensors look almost the same. To see the real EPOC X, watch the unboxing video below.<span class="cr">Picture: Chrissshe, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Emotiv_EPOC%2B.png">Wikimedia Commons</a>. Numbers added.</span></figcaption></figure>
+<div class="vid" data-yt="rILMi8mcNGc" data-len="4:54"><div class="cap"><strong>Unboxing EMOTIV EPOC X</strong><p>Emotiv's own video of your exact model. See what's in the box and how the headband turns.</p></div></div>
+<p><strong>In the box:</strong> a travel case, the headset, 60 ml of saline, a USB-C cable and 80 felts [1]. The <strong>USB receiver</strong> (a small stick) may be sold separately, so check whether you have one. It matters, as you'll see under "Settings".</p>
+<h3>Safety first</h3>
+<ul><li>It's for research and personal use. It is <strong>not a medical device</strong>.</li><li><strong>Never charge it while you're wearing it.</strong></li><li>Don't open it, and keep it dry. Only the felts should be wet.</li><li>Keep it away from heat. The battery is rated for below 50 °C, so don't leave it in a hot car.</li><li>Let it reach room temperature before recording. A quick temperature change makes the signal noisier.</li></ul>
+<h2>Where it records</h2>
+<figure><p class="ft">Tap a sensor</p><div data-w="headmap" data-mode=epoc></div><figcaption>Solid rings are the 14 recording channels. Dashed rings are reference spots. There is nothing on the middle line: no Fz, Cz or Pz.</figcaption></figure>
+<p>Eight of the 14 channels are at the front: AF3, AF4, F3, F4, F7, F8, FC5 and FC6. That gives you good frontal coverage, <em>and</em> a lot of eye and forehead muscle signal. T7 and T8 sit over the chewing muscles. Only O1 and O2 sit at the very back, which makes them your best alpha channels.</p>
+<h2>The specification, explained</h2>
+<div class="tw wide"><table><thead><tr><th>Item</th><th>Value</th><th>What it means for you</th></tr></thead><tbody>
+<tr><td>Channels</td><td>14, plus two references (CMS and DRL)</td><td>ICA can give you at most 14 components</td></tr>
+<tr><td>Reference</td><td>P3/P4 as shipped, M1/M2 as the alternative</td><td>Write down which one you used</td></tr>
+<tr><td>Sampling rate</td><td>128 or 256 per second (2,048 inside the device)</td><td>Bluetooth gives 128 only. 256 needs the USB receiver</td></tr>
+<tr><td>Bandwidth</td><td>0.2 to 45 Hz, with notch filters at 50 and 60 Hz</td><td>No useful data above 45 Hz, even at 256</td></tr>
+<tr><td>Resolution</td><td>14 bits (one step is 0.51 µV) or 16 bits</td><td>Fine enough for EEG of tens of microvolts</td></tr>
+<tr><td>Range</td><td>8,400 µV from lowest to highest</td><td>Blinks fit easily</td></tr>
+<tr><td>Motion sensor</td><td>Accelerometer and magnetometer, 32 or 64 per second</td><td>Finds moments when the head moved</td></tr>
+<tr><td>Battery</td><td>Up to 9 hours, according to the manual</td><td>Plan for less, and charge before every session</td></tr></tbody></table></div>
+<div class="ex"><h3>Worked example: check the numbers yourself</h3><p>14 bits means 2¹⁴ = 16,384 possible steps. Each step is 0.51 µV.</p>
+<div class="formula">16,384 × 0.51 = 8,356 µV ≈ the 8,400 µV range</div>
+<p>The figures agree. Doing this check on any spec sheet, including your own, is a good habit.</p></div>
+<h2>Settings: choose once, then don't touch</h2>
+<p>You set these in EmotivPRO with the headset connected by USB cable: click the headset's name at the top of the home screen [2].</p>
+<div class="tw"><table><thead><tr><th>Setting</th><th>Simple advice</th></tr></thead><tbody><tr><td><strong>128 or 256</strong></td><td>128 is enough for delta to beta, up to about 45 Hz. Use 256 only with the USB receiver, and for everyone or no one</td></tr><tr><td><strong>14 or 16 bit</strong></td><td>16 if your connection is stable. Keep it the same for everyone</td></tr><tr><td><strong>Motion data</strong></td><td>On, because it helps you find movement. Turn it off if you lose data</td></tr><tr><td><strong>Bluetooth or receiver</strong></td><td>The receiver is the safer choice for research. Use the same one for the whole study</td></tr></tbody></table></div>
+<p><mark>Half a study at 128 and half at 256 is a confound you made yourself.</mark></p>
+<h2>Charging and lights</h2>
+<ul><li><strong>Charge</strong> with the USB-C port on the right side. It takes up to 2 hours, or much longer if it has been unused for a long time.</li><li><strong>While charging:</strong> orange means charging, green means full, red or flashing means an error.</li><li><strong>Switched on:</strong> a beep and a white light. Any other colour means it needs charging.</li><li><strong>On the USB receiver:</strong> one light blinking each second means it's searching. Both lights on means data are arriving.</li></ul>
+<h2>From dry box to good signal</h2>
+<div class="vid" data-yt="b9WizE4kU2k" data-len="1:32"><div class="cap"><strong>Emotiv EPOC X: Quick and Easy Setup Guide</strong><p>Emotiv Academy. Watch it once before your first try and once while you do it.</p></div></div>
+<h3>1. Wet the felts</h3>
+<figure><p class="ft">What you need on the table</p><div class="ph"><span class="lab"><img src="img/epoc-wetting.jpg" alt="A desk with a headset on foam, a small bottle, a plastic dropper and an open box holding sixteen white felt pads." width="1024" height="768" loading="lazy"><svg viewBox="0 0 1024 768" aria-hidden="true"><g fill="#1d4fa8" stroke="#fff" stroke-width="4"><circle cx="228" cy="380" r="27"/><circle cx="690" cy="470" r="27"/><circle cx="520" cy="330" r="27"/><circle cx="800" cy="130" r="27"/></g><g font-size="34" font-weight="700" text-anchor="middle" style="--ink:#fff"><text x="228" y="392">1</text><text x="690" y="482">2</text><text x="520" y="342">3</text><text x="800" y="142">4</text></g></svg></span></div>
+<p>1. Saline. 2. Felts, one for each sensor. 3. A dropper for adding more later. 4. The headset.</p>
+<figcaption>This is the original EPOC, where sensors sat in a wetting box. With the EPOC X you soak the felts in a glass.<span class="cr">Photo: Kaeru, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via <a href="https://www.flickr.com/photos/51035756584@N01/4798337377">Flickr</a>. Numbers added.</span></figcaption></figure>
+<div class="t"><p>Put the felts in a clean glass and cover them with saline until they're soft and full. Squeeze each one gently so it's wet but not dripping, then push and twist it into its sensor. Dripping is bad, because salt water running between two sensors joins them electrically.</p><aside class="mn"><p><b>Salt bridge</b>Liquid that connects two electrodes. They then record the same thing.</p></aside></div>
+<p><strong>Which liquid?</strong> Emotiv ships multipurpose contact lens solution and recommends buying the same type. Don't use lens <em>cleaning</em> or <em>sterilising</em> solution. Their home recipe is 1 teaspoon of salt in 1 litre of water [1].</p>
+<h3>2. Put it on</h3>
+<p>Hold the headband with both hands and slide it down from the top. The two front sensors, AF3 and AF4, go on the forehead, about three finger-widths above the eyebrows. Compare left and right in a mirror: the headset should be level.</p>
+<p>Now the slow part. Hair is an insulator. For each sensor, use a fingertip or the end of a pen to move hair aside until the felt touches skin. This is where most beginners give up too early.</p>
+<h3>3. References before everything</h3>
+<p>Chapter 2 showed why: a bad reference spoils every channel. Make sure the two reference spots are wet and firm before you fix anything else.</p>
+<details class="more"><summary>Optional, going deeper: changing the reference to the bone behind the ear</summary><p>The headset ships with rubber comfort pads at M1 and M2 (behind the ears) and the references at P3 and P4. To switch:</p>
+<ol><li>Twist the rubber pads out of M1 and M2, and put them into P3 and P4.</li><li>Put wet felts into M1 and M2.</li><li>Do it only between recordings, never in the middle of one.</li></ol>
+<p>The bone behind the ear has little hair, so contact is often easier, especially with thick hair. The muscles of the neck are closer, though. Choose one for the whole study.</p></details>
+<h3>4. Check the contact map</h3>
+<figure><p class="ft">The sensor map in the app</p><div class="ph"><img src="img/epoc-laptop.jpg" alt="A headset lying on a laptop. The screen shows a head seen from above with sixteen dark circles, one for each sensor." width="1024" height="768" loading="lazy"></div><figcaption>Every circle on the screen is one sensor. All are dark here because nobody is wearing the headset. Photo of the original EPOC and its old software. Today's app looks different, but the idea is the same.<span class="cr">Photo: on_the_wings, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via <a href="https://www.flickr.com/photos/33091969@N08/4564128422">Flickr</a>.</span></figcaption></figure>
+<p>The app shows two different scores, and people mix them up.</p>
+<div class="pairs"><div class="pair"><div><b>Plain words</b>Is the sensor touching well? Black is very bad, red bad, orange okay, green good.</div><div><b>Proper term</b><strong>Contact quality (CQ)</strong>Based on impedance.</div></div>
+<div class="pair"><div>Does the signal look like EEG? It combines contact, signal size and a learned check.</div><div><strong>EEG quality (EQ)</strong>The overall score, 0 to 100, uses only your three worst channels.</div></div></div>
+<p>Emotiv itself warns that contact quality alone can mislead: a headset lying on a table can look good [3]. <mark>Green means "touching". It doesn't mean "clean brain data".</mark></p>
+<h3>5. Look at the raw lines</h3>
+<p>Open the raw EEG view and do this every time:</p>
+<ol><li><strong>Blink twice.</strong> Big bumps at AF3 and AF4?</li><li><strong>Bite gently.</strong> Fuzz at T7 and T8?</li><li><strong>Close your eyes for 20 seconds.</strong> Waves of about 10 per second at O1 and O2?</li></ol>
+<p>If all three appear in the right places, the sensors work and nothing is swapped. If a channel stays flat or looks wild, fix it now.</p>
+<div class="vid" data-yt="V1YNaR5HVsQ" data-len="2:49"><div class="cap"><strong>Emotiv Epoc X Setup Tutorial: Set Up, Connect and Record</strong><p>Emotiv Academy, from charging to the first recording in EmotivPRO and storing it afterwards.</p></div></div>
+<div class="qc"><p>Quick check: All sensors are green, but O1 shows only fast fuzz and no alpha with closed eyes. What do you do first?</p><ul><li>Start recording, because green is green<i>Green only says the sensor touches. It doesn't judge the signal well enough.</i></li><li data-ok>Relax the neck and jaw, check the felt and the hair at O1, and look again<i>Neck muscle reaches O1 and O2. Posture and contact explain most cases.</i></li><li>Conclude that this person has no alpha<i>Some people have little alpha, but rule out muscle and contact first.</i></li></ul></div>
+<h2>Recording</h2>
+<ul><li><strong>Choose a quiet spot</strong> away from microwaves, cordless phones and busy Wi-Fi routers. Bluetooth shares the same radio band.</li><li><strong>Use the baseline.</strong> EmotivPRO can start with 15 seconds of eyes open and 15 seconds of eyes closed. That's short, so record your own 2 minutes of each for a study.</li><li><strong>Watch the data packets view.</strong> Pink lines show lost data. If you see many, move the receiver closer, use a short USB extension, and switch off other Bluetooth devices.</li><li><strong>Re-wet in breaks.</strong> Each EPOC X sensor has an opening, so you can add saline without taking it off.</li></ul>
+<div class="vid" data-yt="dDKGoh-Y_Gw" data-len="1:29"><div class="cap"><strong>EPOC X: Easy Rehydration</strong><p>Emotiv shows how to wet the sensors while the headset stays on.</p></div></div>
+<h3>Markers: telling the file what happened</h3>
+<p>A <strong>marker</strong> notes an event in the recording, such as "task starts". In EmotivPRO you can set keyboard keys as markers, each with a number from 0 to 255. Emotiv says these are for when high precision is <em>not</em> needed. That's fine for blocks of minutes, and not fine for ERPs.</p>
+<h3>Warning: the timing problem</h3>
+<p>Emotiv writes that data take about 80 to 140 ms from headset to software, depending on the connection, and that the software corrects timestamps after the recording [4].</p>
+<p>A 2026 study compared systems using sounds. With Bluetooth and Lab Streaming Layer, EPOC X responses came out about <strong>200 to 330 ms later</strong> than on a lab system [5]. So a "P300" could appear at 600 ms.</p>
+<ul><li>For <strong>band power</strong> over seconds or minutes, this hardly matters.</li><li>For <strong>ERPs</strong>, measure the delay of <em>your</em> setup first, or use a hardware trigger. Emotiv sells an Extender for that.</li><li>For <strong>live feedback</strong>, expect a noticeable delay.</li></ul>
+<h2>Getting your data out</h2>
+<div class="tw wide"><table><thead><tr><th>Route</th><th>What you get</th><th>What it needs</th></tr></thead><tbody>
+<tr><td><strong>EmotivPRO export</strong></td><td>Raw EEG as EDF or CSV</td><td>The desktop app and a plan that includes export</td></tr>
+<tr><td><strong>Lab Streaming Layer (LSL)</strong></td><td>Live streams shared with other research software</td><td>Set up inside EmotivPRO</td></tr>
+<tr><td><strong>Cortex API</strong>, raw <code>eeg</code></td><td>Live raw EEG for your own program</td><td>A paid licence, according to the API pages [6]</td></tr>
+<tr><td><strong>Cortex API</strong>, basic streams</td><td>Band power, motion, mental commands, facial expressions</td><td>Was free at a basic level. Check the current terms</td></tr></tbody></table></div>
+<h3>What it costs</h3>
+<p>Emotiv changed its plans recently. There is now one subscription for all its software, <strong>Emotiv One</strong>. On 20 December 2026 the pricing page said [7]:</p>
+<div class="tw wide"><table><thead><tr><th>Plan</th><th>Price with an EPOC X</th><th>Meant for</th></tr></thead><tbody>
+<tr><td><strong>Individual</strong></td><td>$588 a year ($49 a month, paid yearly)</td><td>One person working with their own data, students included</td></tr>
+<tr><td><strong>Lab</strong></td><td>$1,068 a year ($89 a month, paid yearly)</td><td>Universities and research institutes, non-commercial. Grants and discounts exist</td></tr>
+<tr><td><strong>Enterprise</strong></td><td>$1,068 a year</td><td>Companies using EEG in products, research or services</td></tr></tbody></table></div>
+<p>All three include raw EEG recording and export, LSL and the API. Automatic analysis costs extra. Yearly fees aren't refunded.</p>
+<p>An older help page describes a free <strong>PRO Lite</strong> licence with at most 5 recordings and <strong>no export</strong> [8]. It's good for practice and not enough for research.</p>
+<p><strong>Before you pay anything:</strong></p>
+<ol><li><strong>Log in and look at your account.</strong> A new EPOC X now comes with the first year of Emotiv One. Depending on when you bought yours, you may already have a plan, and older plans keep running for a while.</li><li><strong>Ask Emotiv which plan you need</strong> if you record other people or use the results in a company. "Own data" and "non-commercial" are their words, so get the answer in writing.</li><li><strong>Export every file on the day you record it.</strong> Then your data don't depend on a subscription.</li></ol>
+<h3>Privacy: one switch to understand</h3>
+<p><strong>EmotivIQ</strong> is the part that analyses recordings in Emotiv's cloud. Turning it on means agreeing that the data may be used to train Emotiv's models. You can switch it off later, but data already used stay in those models [7]. Recording and saving on your own computer work without it.</p>
+<p>If you record other people, this is <em>their</em> brain data. The safe choice is to keep EmotivIQ and cloud upload off, save locally, and write in the consent sheet exactly where the data go. Cloud upload has its own switch under Settings, then Recording.</p>
+<h2>Open your file in Python</h2>
+<p>You get two EDF files: one with EEG and quality scores, and one ending in <code>.md.edf</code> with motion. This script checks a recording of 60 seconds eyes open followed by 60 seconds eyes closed.</p>
+<pre><code>import mne
+
+raw = mne.io.read_raw_edf("my_check.edf", preload=True)
+print(raw.ch_names)
+print("Samples per second:", raw.info["sfreq"])
+print("Length in seconds:", round(raw.times[-1]))
+
+# Samples the software had to fill in after radio loss
+if "INTERPOLATED" in raw.ch_names:
+    lost = (raw.get_data(picks=["INTERPOLATED"]) &gt; 0).mean()
+    print(f"Filled-in samples: {lost:.1%}")
+
+# Alpha at the back: closed eyes against open eyes
+back = raw.copy().pick(["O1", "O2"]).filter(1, 40)
+
+def alpha(start, stop):
+    part = back.copy().crop(start, stop)
+    psd = part.compute_psd(method="welch", fmin=8, fmax=13, n_fft=256)
+    return psd.get_data().mean()
+
+ratio = alpha(65, 115) / alpha(5, 55)
+print(f"Alpha, closed ÷ open: {ratio:.1f}")</code></pre>
+<p>A ratio clearly above 1 is what you want to see. Many people reach 2 or more. If it stays near 1, check contact at O1 and O2 and try again.</p>
+<p>For everything after this, use the cleaning script from chapter 5.</p>
+<details class="more"><summary>Optional, going deeper: opening a CSV file instead</summary><p>The first row holds information about the recording and the second row holds the column names. EEG columns start with <code>EEG.</code></p>
+<pre><code>import pandas as pd
+import mne
+
+names = ["AF3", "F7", "F3", "FC5", "T7", "P7", "O1",
+         "O2", "P8", "T8", "FC6", "F4", "F8", "AF4"]
+table = pd.read_csv("my_check.csv", skiprows=1)
+values = table[["EEG." + n for n in names]].to_numpy().T
+info = mne.create_info(names, sfreq=128, ch_types="eeg")
+raw = mne.io.RawArray(values * 1e-6, info)    # µV to volts
+raw.set_montage("standard_1020")
+raw.filter(1, 40)                              # also removes the offset</code></pre>
+<p>Use <code>sfreq=256</code> if you recorded at 256.</p></details>
+<h3>Things in the file that surprise people</h3>
+<ul><li><strong>Values around 4,200 µV.</strong> That's a constant offset from the electronics and not your brain. A high-pass filter removes it. Do this before any spectrum.</li><li><strong>INTERPOLATED.</strong> Anything above 0 was filled in by software. If more than about 1% is, be careful with that part.</li><li><strong>CQ_ and EQ_ columns.</strong> The quality scores over time. Plot them to see when a sensor dried out.</li><li><strong>Two time columns.</strong> Add TIME_STAMP_s and TIME_STAMP_ms ÷ 1000 to get seconds from the start.</li><li><strong>Marker names</strong> are in a separate JSON file. Keep it with the EDF.</li></ul>
+<h2>Emotiv's ready-made scores</h2>
+<p>EmotivPRO shows "performance metrics": stress, engagement, interest, excitement, attention and relaxation, on a scale from 0 to 100. They're calculated by Emotiv's private method. You can't see how, and neither can a reviewer.</p>
+<ul><li>Good for playing and demos.</li><li>Not good as your main result in a paper, and not a medical measure.</li><li>Never write "stress was 70". Write "the EmotivPRO stress score was 70".</li></ul>
+<p>The <strong>band power</strong> stream is less mysterious. It covers theta 4 to 8, alpha 8 to 12, low beta 12 to 16, high beta 16 to 25 and gamma 25 to 45 Hz, worked out over the last 2 seconds. It has no delta. Note that alpha ends at 12 here and at 13 in many papers.</p>
+<h2>Is it good enough for research?</h2>
+<p>For some questions, yes. This is the evidence I found:</p>
+<div class="tw wide"><table><thead><tr><th>Study</th><th>Device</th><th>What came out</th></tr></thead><tbody>
+<tr><td>2013, 21 adults [9]</td><td>Original EPOC</td><td>Later brain responses to sounds matched a lab system well at the front. A smaller one (MMN) matched only in people with less noise</td></tr>
+<tr><td>2020 [10]</td><td>EPOC Flex (a cap version)</td><td>Similar alpha and similar sound responses to a lab system. Weaker signal in a flicker test</td></tr>
+<tr><td>2025, 24 people [11]</td><td><strong>EPOC X</strong></td><td>More artifacts than a research headset, above all at AF3 and AF4 while driving. Averaging over about 10 seconds brought it close in most conditions. Its workload scores were less sensitive to task difficulty</td></tr>
+<tr><td>2026 [5]</td><td><strong>EPOC X</strong></td><td>Group responses to sounds were visible, but noisier than three other systems, and late. Its users were teenagers in a school, which may explain part of it</td></tr>
+<tr><td>2026, 93 children [12]</td><td><strong>EPOC X</strong></td><td>The spectrum's slope could be measured in classrooms, and an earlier finding about maths skill was repeated</td></tr></tbody></table></div>
+<p>The pattern is clear. It works better for <mark>slow averages over many seconds and groups of people</mark> than for single moments, single people or exact timing.</p>
+<div class="tw"><table><thead><tr><th>Well suited</th><th>Poorly suited</th></tr></thead><tbody><tr><td>Alpha, theta and low beta over minutes</td><td>Gamma, or anything above 45 Hz</td></tr><tr><td>Eyes open and closed checks</td><td>Exact timing without extra hardware</td></tr><tr><td>Studies outside the lab</td><td>Finding exact brain locations</td></tr><tr><td>Learning, prototypes, pilots</td><td>Anything that needs Fz, Cz or Pz</td></tr><tr><td>Change within one person, averaged</td><td>Diagnosis or medical decisions</td></tr></tbody></table></div>
+<h2>Your session checklist</h2>
+<figure><p class="ft">Tick while you record</p><div data-w="prep"></div><figcaption>Your ticks are saved on this device only. Press the button to start a new session.</figcaption></figure>
+<p><strong>Write down for every recording:</strong> person code, date, time, room, sampling rate, bit setting, reference position, Bluetooth or receiver, contact at start, middle and end, sleep, coffee, glasses, and anything unusual.</p>
+<h2>When something goes wrong</h2>
+<div class="tw wide"><table><thead><tr><th>Problem</th><th>Try this, in order</th></tr></thead><tbody>
+<tr><td><strong>All sensors are black or red</strong></td><td>It's nearly always the references. Re-wet and press both, then wait 30 seconds</td></tr>
+<tr><td><strong>One sensor stays red</strong></td><td>Move hair aside, add saline, check the felt is pushed in, swap the felt. If it stays red on another head too, the sensor may be damaged</td></tr>
+<tr><td><strong>All channels show the same big wave</strong></td><td>Bad reference, or a salt bridge. Dry the skin between sensors</td></tr>
+<tr><td><strong>Fast fuzz at the sides or back</strong></td><td>Jaw, neck or forehead muscles. Relax, sit back, lower the shoulders</td></tr>
+<tr><td><strong>Slow waves everywhere</strong></td><td>Sweat, movement or temperature. Cool the room, wait some minutes</td></tr>
+<tr><td><strong>Good start, worse later</strong></td><td>Drying felts. Re-wet in breaks</td></tr>
+<tr><td><strong>It won't connect</strong></td><td>Charge it fully, switch it off and on, move closer. On Windows, remove it from the Bluetooth list and add it again. On a Mac, connect inside the Emotiv app</td></tr>
+<tr><td><strong>Connection drops</strong></td><td>Use the receiver on a short USB extension in direct view, turn off other Bluetooth devices, or turn off motion data</td></tr>
+<tr><td><strong>You can't export</strong></td><td>Check the plan. Then look at the cloud icon beside the recording, which must be green before export</td></tr>
+<tr><td><strong>Head shape or thick hair</strong></td><td>Try the M1/M2 reference, part the hair first, use a little more saline. If it still fails, note it and exclude the recording honestly</td></tr></tbody></table></div>
+<h3>Test a sensor with your heart</h3>
+<p>Press both references with the fingers of one hand, and touch one sensor with the other hand. You should see your <strong>heartbeat</strong> as regular spikes. If you do, that sensor and its electronics work, and the problem is contact on the head [1].</p>
+<h2>Cleaning and storing</h2>
+<ol><li><strong>Take all the felts out</strong> after every session. Wet felts left inside make the metal corrode, and that ruins sensors slowly.</li><li>Let the sensors dry in the open before closing the case.</li><li>Use fresh felts for each new person. Wash your own in clean water and dry them.</li><li>Wipe the headband and arms with a slightly damp cloth. Keep water away from the electronics.</li><li>If you don't use it for weeks, charge it from time to time.</li></ol>
+<div class="say"><h3>Say it in a pitch</h3><p>"For our studies we use the Emotiv EPOC X, a 14-channel wireless headset. It's portable and quick to fit. We know its limits, so we check contact, average over time and test every result against eye and muscle signals."</p><p class="careful">Change the last sentence to match what you really do. Don't say "research-grade" without adding which study showed it, for which measurement.</p></div>
+<h2>Common mistakes</h2><div class="oops"><ul><li>Letting the felts dry during a long task, so that task data are always worse than rest data.</li><li>Changing the reference or the sampling rate between people.</li><li>Trusting green lights without looking at the raw lines.</li><li>Measuring ERPs over Bluetooth without checking the delay.</li><li>Letting a plan run out before exporting everything.</li></ul></div>
+<div class="recap"><h2>One-minute recap</h2><ul><li>Wet felts, references first, skin not hair, then look at the raw lines.</li><li>Choose 128 or 256, reference and connection once, for everyone.</li><li>Alpha at O1 and O2 with closed eyes is your quickest proof that it works.</li><li>Great for slow averages, weak for exact timing.</li><li>Felts out after every session.</li></ul></div>
+<h2>Test yourself</h2>
+<details class="q"><summary>You record at 256. Can you study 80 Hz gamma with an EPOC X?</summary><div>No. The sampling rate would allow it, but the device's bandwidth stops at 45 Hz.</div></details>
+<details class="q"><summary>Which connection do you need for 256 samples per second?</summary><div>The USB receiver. Over Bluetooth it's 128.</div></details>
+<details class="q"><summary>All sensors turned red at once. What do you check first?</summary><div>The two references. One loose reference affects every channel.</div></details>
+<details class="q"><summary>Your raw values are around 4,200 µV. Is the headset broken?</summary><div>No. It's a constant offset from the electronics. A high-pass filter removes it.</div></details>
+<details class="q"><summary>A reviewer asks whether the EPOC X is validated. What do you answer?</summary><div>"Independent studies show it captures slow band measures and group responses, with more noise and artifacts than lab systems. For our measure we checked it ourselves with an eyes-closed alpha test." Say the last part only if you did it.</div></details>
+<details class="q"><summary>What settings must you report in a paper?</summary><div>Sampling rate, bits, reference position, connection type, filters, channels used, software version, and how you checked contact.</div></details>
+<h2>Sources</h2><ol class="src"><li>Emotiv, EPOC X user manual: <a href="https://emotiv.gitbook.io/epoc-x-user-manual/introduction/technical-specifications">specifications</a>, <a href="https://emotiv.gitbook.io/epoc-x-user-manual/getting-started/hydrating-the-sensor-felts">wetting the felts</a>, <a href="https://emotiv.gitbook.io/epoc-x-user-manual/getting-started/changing-reference-sensor-location">changing the reference</a>, <a href="https://emotiv.gitbook.io/epoc-x-user-manual/storing-your-epoc-x/storing-your-epoc-x-when-not-in-use">storage</a>. Checked December 2026.</li><li>Emotiv, <a href="https://emotiv.gitbook.io/emotivpro-v3">EmotivPRO guide</a>: configurations, data packets, markers, export, EDF files and offset.</li><li>Emotiv, <a href="https://emotiv.gitbook.io/emotivpro-v3/emotivpro-menu/contact-quality-map/contact-quality-cq-vs.-eeg-quality-eq">contact quality and EEG quality</a>.</li><li>Emotiv, <a href="https://emotiv.gitbook.io/emotivpro-v3/managing-your-eeg-data-recordings/timestamp-correction">timestamp correction</a>.</li><li>Korisky A et al. (2026). Toward precision EEG: assessing the reliability of individual-level ERPs across EEG systems. <em>Front Hum Neurosci</em>. <a href="https://doi.org/10.3389/fnhum.2026.1763477">doi</a> (methods and results read, free paper)</li><li>Emotiv, <a href="https://emotiv.gitbook.io/cortex-api">Cortex API</a> and its <a href="https://emotiv.gitbook.io/cortex-api/data-subscription/subscribe">data streams</a>.</li><li>Emotiv, <a href="https://www.emotiv.com/pricing">pricing</a> and <a href="https://www.emotiv.com/emotiv-one">Emotiv One</a>, read on 20 December 2026. Prices and terms change, so check again.</li><li>Emotiv, <a href="https://www.emotiv.com/knowledge-base/pro-lite-capabilities">what you can do with PRO Lite</a></li><li>Badcock NA et al. (2013). Validation of the Emotiv EPOC EEG gaming system. <em>PeerJ</em> 1:e38. <a href="https://doi.org/10.7717/peerj.38">doi</a></li><li>Williams NS et al. (2020). A validation of Emotiv EPOC Flex saline. <em>PeerJ</em> 8:e9713. <a href="https://doi.org/10.7717/peerj.9713">doi</a></li><li>Vincenzo R et al. (2025). Beyond the lab: real-world benchmarking of wearable EEGs for passive brain-computer interfaces. <em>Brain Inform</em>. <a href="https://doi.org/10.1186/s40708-025-00290-x">doi</a> (results read, free paper; it compares with the Mindtooth Touch)</li><li>van Bueren NER et al. (2026). Comparing aperiodic activity in consumer-grade and research-grade EEG. <em>Behav Res Methods</em>. <a href="https://doi.org/10.3758/s13428-025-02905-x">doi</a> (abstract read)</li></ol>
+<p class="meta">These notes are independent and not connected with Emotiv.</p>
+<noscript><p>The moving figures and chapter menu need JavaScript.</p></noscript>
+</main>
+</div>
+</body>
+</html>
