@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eye and muscle artifacts · EEG from zero</title>
+<meta name="description" content="An electrode can't tell brain from eye, jaw or power cable. It adds up every voltage that reaches it. Learning to spot the impostors is one of the most useful EEG skills you can have.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a6a70'/%3E%3Cpath d='M3 17h5l3-9 5 17 4-13 3 5h6' fill='none' stroke='white' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+<script src="assets/widgets.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="side"></header>
+<main id="main">
+<p class="meta">Chapter 4 · about 25 minutes with the figures and questions</p>
+<h1>Eye and muscle artifacts</h1>
+<p class="lead">An electrode can't tell brain from eye, jaw or power cable. It adds up every voltage that reaches it. Learning to spot the impostors is one of the most useful EEG skills you can have.</p>
+<div class="pairs"><div class="pair"><div><b>Plain words</b>Anything in the recording that didn't come from the brain</div><div><b>Proper term</b><strong>Artifact</strong></div></div></div>
+
+<h2>Make some artifacts</h2>
+<figure><p class="ft">Press a button and watch the channels <span class="sim">Simulated</span></p><div data-w="artifact"></div><figcaption>AF3 is on the forehead, F7 and F8 are near the temples, T7 is above the left ear and O1 is at the back. Sizes are typical, and real people vary.</figcaption></figure>
+
+<h2>Why eyes make such big signals</h2>
+<p>Your eye works like a small battery. The front (<strong>cornea</strong>) is positive compared with the back (<strong>retina</strong>). When the eye turns, the battery turns, and the voltage around your face changes.</p>
+<figure><p class="ft">Turn the eyes</p><div data-w="eyeball"></div><figcaption>The plus side moves towards one temple and away from the other. That is why sideways looks push F7 and F8 in opposite directions.</figcaption></figure>
+<p>A <strong>blink</strong> is different. The eyelid slides over the positive cornea and passes that voltage up to the forehead. You get one smooth bump lasting a few tenths of a second, large at the front and fading towards the back.</p>
+<p>How large? One study of blinks in EEG describes peaks often above 100 µV at frontal sites [1], while ordinary EEG is about 10 to 100 µV. So at the forehead, a blink is often the biggest thing on the screen.</p>
+<div class="pairs"><div class="pair"><div><b>Plain words</b>The eye acting like a small battery</div><div><b>Proper term</b><strong>Corneo-retinal dipole</strong>A dipole is something with a plus end and a minus end.</div></div>
+<div class="pair"><div><b>Plain words</b>Recording eye movement with electrodes near the eyes</div><div><b>Proper term</b><strong>Electrooculography (EOG)</strong></div></div>
+<div class="pair"><div><b>Plain words</b>A quick jump of the eyes from one point to another</div><div><b>Proper term</b><strong>Saccade</strong></div></div>
+<div class="pair"><div><b>Plain words</b>Electrical activity of muscles</div><div><b>Proper term</b><strong>Electromyography (EMG)</strong></div></div></div>
+
+<h2>Muscles: the quiet troublemaker</h2>
+<p>Blinks are easy to see. Muscle is harder, because it looks like fast EEG. Forehead and jaw muscles sit directly under many electrodes.</p>
+<ul><li>In one study, two volunteers were recorded with their muscles temporarily paralysed. Power above 20 Hz was 10 to 200 times different from normal. The authors concluded that most scalp signal above 20 Hz comes from muscle [2].</li><li>In another study of 25 adults, even a weak clench (15% of full strength) was detectable on the scalp. Muscle often had a peak in the beta range that looked like a real beta rhythm [3].</li></ul>
+<p>So if a device says your beta or gamma went up, the first question is whether you tensed your face.</p>
+
+<h2>Know them by shape, place and speed</h2>
+<div class="tw"><table><thead><tr><th>Artifact</th><th>Shape</th><th>Where</th><th>Bands affected</th></tr></thead><tbody>
+<tr><td><strong>Blink</strong></td><td>One smooth bump</td><td>Forehead, fading backwards</td><td>Mostly delta and theta</td></tr>
+<tr><td><strong>Sideways look</strong></td><td>Step up on one side, down on the other</td><td>F7 and F8</td><td>Mostly delta</td></tr>
+<tr><td><strong>Jaw or forehead muscle</strong></td><td>Dense, spiky, fast</td><td>Temples, forehead, neck</td><td>Beta and gamma, sometimes alpha</td></tr>
+<tr><td><strong>Heartbeat</strong></td><td>Small spike at every beat</td><td>Often near the ears or neck</td><td>Wide</td></tr>
+<tr><td><strong>Sweat</strong></td><td>Very slow wandering</td><td>Forehead and hairline</td><td>Below about 1 Hz</td></tr>
+<tr><td><strong>Loose electrode</strong></td><td>Sudden jump, or a flat line</td><td>One channel only</td><td>Everything</td></tr>
+<tr><td><strong>Mains power</strong></td><td>Perfectly regular and fast</td><td>All channels</td><td>50 Hz in India and Europe, 60 Hz in the US</td></tr></tbody></table></div>
+
+<h2>Why artifacts fool machine learning</h2>
+<p>Noise that is the same in every condition just makes your job harder. The dangerous kind is noise that <em>differs between the conditions</em>. Then a model can score well by learning the noise.</p>
+<div class="ex"><h3>Worked example: a "brain" model that isn't</h3><p>Suppose you record people reading a screen and people resting with their eyes shut. A model separates the two with 95% accuracy.</p><p>What could it be using?</p><ul><li>Reading involves left-to-right eye movement. Shut eyes don't.</li><li>Open eyes blink. Shut eyes don't.</li><li>Shut eyes raise alpha, whatever the person is thinking.</li></ul><p>The model might know nothing about reading. To find out, you would compare conditions with similar eye behaviour, test what the eye signal alone can do, and see whether the result survives removing the eye activity.</p></div>
+<p>In statistics this kind of hidden difference is called a <strong>confound</strong>: something that changes together with the thing you care about and could explain your result.</p>
+
+<h2>Prevent first, clean second</h2>
+<ol><li><strong>Settle the person.</strong> Relaxed jaw, feet on the floor, a comfortable chair.</li><li><strong>Choose the task well.</strong> Same screen, same light and similar eye movement in all conditions.</li><li><strong>Give blink breaks.</strong> Telling people never to blink adds its own effort, so offer pauses instead.</li><li><strong>Record the artifact.</strong> Ask for 10 blinks, 10 side looks and 3 jaw clenches at the start. Now you know what each looks like for this person.</li><li><strong>Keep notes.</strong> Write down coughs, talking and touches of the headset with the time.</li></ol>
+
+<div class="say"><h3>Say it in a pitch</h3><p>"Eye and muscle signals are often stronger than the brain signal, so we treat them as a main design problem. We measure them, we handle them, and we check that our result doesn't depend on them."</p><p class="careful">Only say the parts you have really done. "We remove all artifacts" is never true.</p></div>
+
+<h2>Common mistakes</h2><div class="oops"><ul><li>Reading frontal delta or theta as brain activity without checking for blinks.</li><li>Reading temple or forehead beta and gamma as focus without checking muscle.</li><li>Cleaning the data from one condition more strictly than the other.</li><li>Trusting high accuracy without asking what else differed between the conditions.</li></ul></div>
+
+<h2>Test yourself</h2>
+<details class="q"><summary>F7 jumps up and F8 jumps down at the same moment. What happened?</summary><div>The person looked left. The positive front of the eyes moved towards F7 and away from F8.</div></details>
+<details class="q"><summary>Why does a blink look big at AF3 and tiny at O1?</summary><div>The source is at the eyes. The voltage weakens with distance, and O1 is at the back of the head.</div></details>
+<details class="q"><summary>Gamma power doubled at T7 during a hard task. Give a simple non-brain explanation.</summary><div>The person clenched their jaw while concentrating. T7 is right over a chewing muscle.</div></details>
+<details class="q"><summary>What is a confound? Give one EEG example.</summary><div>Something that changes together with your condition and could explain the result. For example, eyes open in one condition and closed in the other.</div></details>
+<details class="q"><summary>Which is worse for a classifier: blinks spread equally over both conditions, or blinks mainly in one?</summary><div>Mainly in one. Equal blinks add noise. Unequal blinks give the model a shortcut that has nothing to do with the brain.</div></details>
+
+<h2>Sources</h2><ol class="src"><li>Detecting Blinks in Healthy and Parkinson's EEG: A Deep Learning Perspective (2025), preprint. <a href="https://arxiv.org/abs/2509.04951">arXiv:2509.04951</a>. Seen through a search summary, so read it before citing the number.</li><li>Whitham EM et al. (2007). Scalp electrical recording during paralysis. <em>Clin Neurophysiol</em>. <a href="https://doi.org/10.1016/j.clinph.2007.04.027">doi</a> (abstract read; only two people took part)</li><li>Goncharova II et al. (2003). EMG contamination of EEG: spectral and topographical characteristics. <em>Clin Neurophysiol</em>. <a href="https://doi.org/10.1016/s1388-2457(03)00093-2">doi</a> (abstract read)</li><li>Plöchl M, Ossandón JP, König P (2012). Combining EEG and eye tracking. <em>Front Hum Neurosci</em>. <a href="https://doi.org/10.3389/fnhum.2012.00278">doi</a>. Free to read, and the best next step on eye artifacts.</li><li>Eye as a dipole: Wikipedia, <a href="https://en.wikipedia.org/wiki/Electrooculography">Electrooculography</a>.</li></ol>
+<noscript><p>The moving figures and chapter menu need JavaScript.</p></noscript>
+</main>
+</div>
+</body>
+</html>

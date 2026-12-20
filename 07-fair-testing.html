@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fair testing and data leakage · EEG from zero</title>
+<meta name="description" content="If you remember one thing from these notes, make it this: test on people the model has never seen. Many impressive EEG results fail exactly here.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a6a70'/%3E%3Cpath d='M3 17h5l3-9 5 17 4-13 3 5h6' fill='none' stroke='white' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+<script src="assets/widgets.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="side"></header>
+<main id="main">
+<p class="meta">Chapter 7 · about 25 minutes with the figures and questions · the most important chapter</p>
+<h1>Fair testing and data leakage</h1>
+<p class="lead">If you remember one thing from these notes, make it this: test on people the model has never seen. Many impressive EEG results fail exactly here.</p>
+
+<h2>Exam questions and leaked papers</h2>
+<p>A model learns from the <strong>training set</strong> and is judged on the <strong>test set</strong>. The test only means something if it is truly new, like an exam paper nobody has seen. If answers leak from the test into training, the score looks great and tells you nothing.</p>
+<div class="pairs"><div class="pair"><div><b>Plain words</b>The examples the model studies</div><div><b>Proper term</b><strong>Training set</strong></div></div>
+<div class="pair"><div><b>Plain words</b>The practice exam, used to choose settings</div><div><b>Proper term</b><strong>Validation set</strong></div></div>
+<div class="pair"><div><b>Plain words</b>The final exam, opened once</div><div><b>Proper term</b><strong>Test set</strong>Also called hold-out set.</div></div>
+<div class="pair"><div><b>Plain words</b>Test information sneaking into training</div><div><b>Proper term</b><strong>Data leakage</strong></div></div></div>
+
+<h2>Why EEG leaks so easily</h2>
+<p>Your EEG is a bit like your voice. Skull thickness, hair, alpha speed and how the headset sat that day give your recording its own signature.</p>
+<p>Suppose you record 20 people and cut each recording into 100 windows. Then you shuffle all 2,000 windows and put 80% in training. Almost every person is now on both sides. The model can learn "this looks like person 7, and person 7 was a patient". It recognises people and never learns anything about the condition.</p>
+<figure><p class="ft">Watch leakage create a result from nothing <span class="sim">Simulated</span></p><div data-w="leak"></div><figcaption>20 made-up people in two groups. A real classifier (nearest neighbour) runs in your browser. At the start there is <strong>no real difference</strong> between the groups. Compare the two bars, then lower the first slider.</figcaption></figure>
+
+<h2>This happens in published work</h2>
+<p>Brookshire and colleagues (2024) trained the same kind of network twice on the same data, changing only how they split it [1]:</p>
+<div class="tw"><table><thead><tr><th>Task</th><th>Windows mixed at random</th><th>New people only</th></tr></thead><tbody><tr><td>Alzheimer's disease or not</td><td>99.8%</td><td><strong>53.0%</strong>, about the same as guessing</td></tr><tr><td>Seizure or not</td><td>79.1%</td><td><strong>65.1%</strong></td></tr></tbody></table></div>
+<p>They then checked 63 published papers. Only 17 of them (27%) clearly avoided this kind of leakage.</p>
+<p>So when you see "98% accuracy" in an EEG paper or a competitor's slide, your first question should be: <em>was it tested on new people?</em></p>
+
+<h2>The right way to split</h2>
+<div class="tw"><table><thead><tr><th>Method</th><th>How it works</th><th>Use</th></tr></thead><tbody><tr><td><strong>Subject-wise hold-out</strong></td><td>Set some people aside completely</td><td>Plenty of people</td></tr><tr><td><strong>Subject-wise k-fold</strong></td><td>Split people into k groups; each group takes a turn as the test</td><td>The usual choice</td></tr><tr><td><strong>Leave-one-subject-out (LOSO)</strong></td><td>Test on one person, train on the rest, repeat for all</td><td>Small studies</td></tr><tr><td><strong>External test</strong></td><td>Test on another dataset, device or site</td><td>The strongest evidence</td></tr></tbody></table></div>
+<p>This whole idea is called <strong>cross-validation</strong>. "Subject-wise" or "subject-independent" are the words to look for.</p>
+<p><strong>Is testing within one person ever fine?</strong> Yes, if the product is calibrated for each user. Then the honest test is on a <em>later</em> session from that person, with no overlapping windows. Just don't claim it works on new people.</p>
+
+<div class="ex"><h3>Worked example: find the leak</h3><p>A team has 30 people. They filter the data, scale all features to mean 0 using the whole dataset, pick the 10 best features using all labels, and then run subject-wise 5-fold cross-validation. They report 81%.</p><p>The split is right, but there are two leaks:</p><ul><li>Scaling used the test people's data. This leak is usually small.</li><li>Choosing features used the test people's <em>labels</em>. This one is serious, and can give a high score on pure noise.</li></ul><p>The fix: do both steps inside each fold, using training people only.</p></div>
+
+<h2>A checklist you can reuse</h2>
+<ul><li>Is every person entirely in training or entirely in test?</li><li>Were scaling, feature choice and cleaning settings learned from training people only?</li><li>Were settings tuned on validation people, not test people?</li><li>Was extra (augmented) data made from training people only?</li><li>Was the test set used once?</li><li>Do both groups have similar age, device, room and time of day?</li></ul>
+<p>The last point isn't leakage but does similar damage. If patients were recorded in one room and controls in another, a model can learn the room.</p>
+
+<div class="say"><h3>Say it in a pitch</h3><p>"We always test on people the model has never seen. Many published EEG results don't, and they drop sharply when they do. One went from 99.8% to 53%."</p><p class="careful">This is a strong line because it shows you know the field's weak point. Be ready to show your own numbers from the same kind of test.</p></div>
+
+<h2>Common mistakes</h2><div class="oops"><ul><li>Splitting windows instead of people.</li><li>Overlapping windows on both sides of a split, even within one person.</li><li>Looking at test results, changing the model and testing again. After many rounds the test set has become training data.</li><li>Calling the validation score the test score.</li></ul></div>
+
+<h2>Test yourself</h2>
+<details class="q"><summary>What is data leakage, in one sentence?</summary><div>Information from the test data reaches training, so the score is higher than it would be on truly new data.</div></details>
+<details class="q"><summary>Why is a random window split a problem even with no overlapping windows?</summary><div>The same person is on both sides, so the model can recognise the person's signature instead of learning the condition.</div></details>
+<details class="q"><summary>A model scores 96% with a random split and 55% with a subject-wise split. Which number do you report?</summary><div>55%, as the performance on new people. The 96% mostly shows leakage.</div></details>
+<details class="q"><summary>What does LOSO stand for, and how many rounds for 25 people?</summary><div>Leave-one-subject-out. 25 rounds, one per person.</div></details>
+<details class="q"><summary>When is it fair to train and test on the same person?</summary><div>When the product is calibrated per user. Test on a later session, and only claim that it works for people it has been calibrated on.</div></details>
+
+<h2>Sources</h2><ol class="src"><li>Brookshire G et al. (2024). Data leakage in deep learning studies of translational EEG. <em>Front Neurosci</em> 18:1373515. <a href="https://doi.org/10.3389/fnins.2024.1373515">doi</a>. Free, short and clear. Numbers above come from its results section. Read this one in full.</li><li>Varoquaux G (2018). Cross-validation failure: small sample sizes lead to large error bars. <em>NeuroImage</em>. <a href="https://doi.org/10.1016/j.neuroimage.2017.06.061">doi</a>, <a href="https://arxiv.org/abs/1706.07581">free version</a> (abstract read)</li></ol>
+<noscript><p>The moving figures and chapter menu need JavaScript.</p></noscript>
+</main>
+</div>
+</body>
+</html>

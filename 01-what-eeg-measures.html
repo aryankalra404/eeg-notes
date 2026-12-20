@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What EEG measures · EEG from zero</title>
+<meta name="description" content="Your brain runs on electricity. EEG listens to a tiny part of that electricity from outside your head, without surgery and without sending anything in.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a6a70'/%3E%3Cpath d='M3 17h5l3-9 5 17 4-13 3 5h6' fill='none' stroke='white' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+<script src="assets/widgets.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="side"></header>
+<main id="main">
+<p class="meta">Chapter 1 · about 20 minutes with the figures and questions · no background needed</p>
+<h1>What EEG measures</h1>
+<p class="lead">Your brain runs on electricity. EEG listens to a tiny part of that electricity from outside your head, without surgery and without sending anything in.</p>
+
+<h2>Start with one brain cell</h2>
+<p>A <strong>neuron</strong> is a brain cell that passes messages. When one neuron messages another, tiny charged particles move in and out of the receiving cell. Moving charge is an electric current, so each message makes a very small voltage change around that cell.</p>
+<p>One cell is far too quiet to hear from outside. An electrode on your scalp only picks something up when a huge crowd of cells does the same thing at nearly the same moment.</p>
+<p>Think of a stadium. From the car park you can't hear one person talking. You can hear the crowd when everyone chants together. EEG stands in the car park.</p>
+
+<figure><p class="ft">From brain cell to electrode</p>
+<svg viewBox="0 0 460 350" style="max-width:600px;margin:auto" role="img" aria-label="Cross-section from top to bottom: electrode, scalp, skull, fluid, and cortex with upright neurons whose activity rises to the electrode">
+<rect x="0" y="62" width="460" height="34" fill="var(--plain)"/><rect x="0" y="96" width="460" height="40" fill="var(--line)"/><rect x="0" y="136" width="460" height="28" fill="var(--accent-soft)"/><rect x="0" y="164" width="460" height="186" fill="var(--bg)"/>
+<rect x="215" y="38" width="80" height="24" rx="6" fill="var(--accent)"/><path d="M255 38 C255 8 340 12 460 12" fill="none" stroke="var(--accent)" stroke-width="3"/>
+<g stroke="var(--s1)" stroke-width="3" fill="var(--s1)"><g id="n1"><path d="M105 300V196M105 196l-12-14M105 196l12-14M105 196v-18" fill="none"/><path d="M105 284l-14 20h28z"/></g><use href="#n1" x="50"/><use href="#n1" x="100"/><use href="#n1" x="150"/><use href="#n1" x="200"/><use href="#n1" x="250"/><use href="#n1" x="300"/></g>
+<g fill="none" stroke="var(--s2)" stroke-width="3"><path class="pulse" d="M165 174q90-34 180 0"/><path class="pulse b" d="M165 174q90-34 180 0"/><path class="pulse c" d="M165 174q90-34 180 0"/></g>
+<g font-size="17"><text x="128" y="55">Electrode</text><text x="10" y="85">Scalp (skin)</text><text x="10" y="122">Skull (bone)</text><text x="10" y="156">Fluid</text><text x="10" y="336">Cortex: neurons standing side by side</text></g></svg>
+<figcaption>The neurons stand side by side, so their small currents add up. The signal then spreads through fluid, bone and skin, getting weaker and blurrier on the way. Drawing is not to scale.</figcaption></figure>
+
+<div class="pairs">
+<div class="pair"><div><b>Plain words</b>Recording the brain's electrical activity from the skin of the head</div><div><b>Proper term</b><strong>Electroencephalography (EEG)</strong>The recording itself is an electroencephalogram.</div></div>
+<div class="pair"><div><b>Plain words</b>The small voltage change in a cell when it receives a message</div><div><b>Proper term</b><strong>Postsynaptic potential</strong>This is the main source of EEG.</div></div>
+<div class="pair"><div><b>Plain words</b>Tall brain cells standing side by side like trees in a forest</div><div><b>Proper term</b><strong>Pyramidal neurons</strong>They sit in the cortex, and their alignment lets their signals add.</div></div>
+<div class="pair"><div><b>Plain words</b>The signal spreading out through the head</div><div><b>Proper term</b><strong>Volume conduction</strong>It is why one brain source shows up at many electrodes.</div></div>
+</div>
+
+<h2>Why timing matters so much</h2>
+<p>If thousands of cells push at random times, half push up while half push down, and the total is close to zero. If they push together, the total is large. This is called <strong>synchrony</strong>.</p>
+<figure><p class="ft">Make the neurons fire together <span class="sim">Simulated</span></p><div data-w="synchrony"></div><figcaption>The cells do the same amount of work at every slider position. Only their timing changes. So a bigger EEG wave means more synchrony, not "more brain power".</figcaption></figure>
+<p>The active area also has to be big. Studies that recorded from inside and outside the skull at once found that an epileptic spike often needs about 10 to 20 square centimetres of cortex working together before it shows on the scalp [1]. For a sense of scale, the top of a matchbox is in that range.</p>
+
+<h2>How small is the signal?</h2>
+<p>EEG is measured in <strong>microvolts</strong>, written µV. One microvolt is one millionth of a volt. Scalp EEG in adults is usually around 10 to 100 µV [2].</p>
+<div class="ex"><h3>Worked example: EEG against a battery</h3>
+<p>An AA battery gives 1.5 volts. A typical EEG wave might be 50 µV.</p>
+<div class="formula">1.5 V = 1,500,000 µV<br>1,500,000 ÷ 50 = 30,000</div>
+<p>The battery is 30,000 times stronger. That is why EEG devices need very good amplifiers, good skin contact and a person who sits fairly still. A blink, a tight jaw or a nearby power cable can easily be louder than the brain.</p></div>
+
+<h2>A very short history</h2>
+<p>The German psychiatrist Hans Berger recorded the first human EEG in 1924 and published it in 1929. Many scientists doubted him until others repeated his result in 1934 [3].</p>
+<figure><p class="ft">One of the first human EEG recordings</p><img src="img/berger-first-eeg.png" alt="Two paper traces. The top one shows irregular waves that grow and shrink. The bottom one is a steady timing wave." width="916" height="123"><figcaption>The top line is the brain signal. The lower, steady line is a timing signal. Notice the waves growing and shrinking: that is the rhythm Berger named alpha. Image: Hans Berger, public domain, via <a href="https://commons.wikimedia.org/wiki/File:1st-eeg.png">Wikimedia Commons</a>.</figcaption></figure>
+
+<h2>What EEG is good and bad at</h2>
+<div class="tw"><table><thead><tr><th>Question</th><th>EEG's answer</th></tr></thead><tbody>
+<tr><td>When did something happen?</td><td><strong>Very good.</strong> It follows changes within thousandths of a second.</td></tr>
+<tr><td>Where did it happen?</td><td><strong>Weak.</strong> The skull blurs the signal, so you get a rough area and not an exact spot.</td></tr>
+<tr><td>What about deep brain parts?</td><td><strong>Weak.</strong> Electrodes mostly see the outer layer near the skull.</td></tr>
+<tr><td>Can you move and wear it?</td><td><strong>Better than a scanner.</strong> It is light and cheap by comparison, but movement still adds noise.</td></tr>
+<tr><td>Can it read thoughts?</td><td><strong>No.</strong> It shows broad states and simple responses, not sentences or secrets.</td></tr></tbody></table></div>
+<p>The proper words are <strong>temporal resolution</strong> (how exactly you know <em>when</em>) and <strong>spatial resolution</strong> (how exactly you know <em>where</em>). EEG has high temporal and low spatial resolution. An fMRI scanner is the opposite: it gives good location, but it follows slow blood flow over seconds.</p>
+
+<figure><p class="ft">EEG in use</p><img src="img/bci-experiment.jpg" alt="A person in a dark room wearing an EEG cap with glowing electrodes. One screen shows a grid to steer through, another shows many EEG lines." width="1280" height="905"><figcaption>A brain-computer interface experiment. The cap records EEG, the right screen shows one line per electrode, and the computer uses the signal to move a cursor. Photo: Laurens R. Krol, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Brain-computer_interface_experiment.jpg">Wikimedia Commons</a>.</figcaption></figure>
+
+<h2>Where EEG is used</h2>
+<ul><li><strong>In hospitals:</strong> epilepsy, sleep problems, coma and checking anaesthesia. Trained doctors read it.</li><li><strong>In research:</strong> attention, memory, effort, emotion and sleep.</li><li><strong>In brain-computer interfaces (BCI):</strong> letting a person control something with brain signals.</li><li><strong>In consumer headsets:</strong> focus and meditation apps. The evidence here varies a lot between products.</li></ul>
+
+<div class="say"><h3>Say it in a pitch</h3><p>"EEG measures the tiny electrical activity of large groups of brain cells from the surface of the head. It's non-invasive, portable, and it tracks changes in milliseconds."</p><p class="careful">Careful: don't say "we read your mind" or "we see exactly which brain part is active". Both are wrong, and an expert will stop trusting you.</p></div>
+
+<h2>Common mistakes</h2><div class="oops"><ul><li><strong>"EEG records neurons firing."</strong> Mostly it records the slower voltages from messages <em>arriving</em> at cells. The quick firing spikes hardly reach the scalp.</li><li><strong>"The signal under an electrode comes from right below it."</strong> It is a blend from a wide area.</li><li><strong>"Bigger waves mean a more active brain."</strong> Bigger waves mean more synchrony. Deep sleep has some of the biggest waves.</li><li><strong>"EEG sends electricity into the head."</strong> It only listens.</li></ul></div>
+
+<h2>Test yourself</h2>
+<details class="q"><summary>Why can't an electrode hear a single neuron?</summary><div>Its voltage is far too small, and it gets weaker passing through fluid, skull and skin. Only large groups acting together are strong enough.</div></details>
+<details class="q"><summary>What are the two things a group of neurons needs to make a visible EEG wave?</summary><div>Synchrony (acting at the same time) and alignment (pointing the same way), over a large enough area of cortex.</div></details>
+<details class="q"><summary>How many microvolts are in one volt, and how big is normal scalp EEG?</summary><div>One million microvolts. Scalp EEG is usually around 10 to 100 µV.</div></details>
+<details class="q"><summary>Explain temporal and spatial resolution, and say which one EEG is good at.</summary><div>Temporal is how exactly you know when. Spatial is how exactly you know where. EEG is good at when and weak at where.</div></details>
+<details class="q"><summary>An investor asks, "So can it tell what I'm thinking?" What do you answer?</summary><div>No. EEG shows broad patterns, such as being drowsy or a response to a sound. It can't read specific thoughts.</div></details>
+
+<h2>Sources</h2><ol class="src"><li>Tao JX et al. (2007). Cortical substrates of scalp EEG epileptiform discharges. <em>J Clin Neurophysiol</em>. <a href="https://doi.org/10.1097/wnp.0b013e31803ecdaf">doi</a> (abstract read)</li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Electroencephalography">Electroencephalography</a>. Good overview; cite a textbook in a paper.</li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Hans_Berger">Hans Berger</a>.</li><li>Buzsáki G, Anastassiou CA, Koch C (2012). The origin of extracellular fields and currents. <em>Nat Rev Neurosci</em>. <a href="https://doi.org/10.1038/nrn3241">doi</a>. Read this for the detailed biology.</li></ol>
+<noscript><p>The moving figures and chapter menu need JavaScript.</p></noscript>
+</main>
+</div>
+</body>
+</html>

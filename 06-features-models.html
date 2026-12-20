@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Features and models · EEG from zero</title>
+<meta name="description" content="A model is a rule, learned from examples, that turns an EEG window into an answer such as &quot;rest&quot; or &quot;task&quot;. First decide what the model gets to look at.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a6a70'/%3E%3Cpath d='M3 17h5l3-9 5 17 4-13 3 5h6' fill='none' stroke='white' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+<script src="assets/widgets.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="side"></header>
+<main id="main">
+<p class="meta">Chapter 6 · about 25 minutes with the figures and questions</p>
+<h1>Features and models</h1>
+<p class="lead">A model is a rule, learned from examples, that turns an EEG window into an answer such as "rest" or "task". First decide what the model gets to look at.</p>
+
+<h2>From window to number to answer</h2>
+<figure><ol class="flow"><li><b>Window</b>4 s × 14 channels</li><li><b>Features</b>A short list of useful numbers</li><li><b>Model</b>A learned rule</li><li><b>Answer</b>"Task", 72% sure</li></ol><figcaption>Deep learning merges steps 2 and 3: the network learns its own features from the raw window.</figcaption></figure>
+<div class="pairs"><div class="pair"><div><b>Plain words</b>A number that describes the window</div><div><b>Proper term</b><strong>Feature</strong>For example, alpha power at O1.</div></div>
+<div class="pair"><div><b>Plain words</b>The right answer attached to an example</div><div><b>Proper term</b><strong>Label</strong></div></div>
+<div class="pair"><div><b>Plain words</b>Learning from examples that have answers</div><div><b>Proper term</b><strong>Supervised learning</strong></div></div>
+<div class="pair"><div><b>Plain words</b>Choosing between groups, or predicting a number</div><div><b>Proper term</b><strong>Classification</strong> or <strong>regression</strong></div></div></div>
+
+<div class="ex"><h3>Worked example: building a feature list</h3><p>You have 14 channels and measure 5 bands in each.</p><div class="formula">14 channels × 5 bands = 70 features per window</div><p>With 70 numbers and only 100 training windows, a flexible model can memorise the answers instead of learning a pattern. Either use fewer features, get more people, or use a simpler model.</p></div>
+
+<h2>Common features</h2>
+<div class="tw"><table><thead><tr><th>Feature</th><th>What it says</th><th>Note</th></tr></thead><tbody>
+<tr><td><strong>Band power</strong></td><td>How strong each rhythm is</td><td>The usual starting point. Take the logarithm, because raw power is very skewed.</td></tr>
+<tr><td><strong>Ratios</strong></td><td>One band against another, such as theta ÷ alpha</td><td>Easy to explain, but you can't tell which half changed.</td></tr>
+<tr><td><strong>Hjorth parameters, entropy</strong></td><td>How complex or irregular the wave is</td><td>Sensitive to muscle noise.</td></tr>
+<tr><td><strong>Asymmetry</strong></td><td>Left against right</td><td>Popular for emotion. Findings are mixed, so be careful.</td></tr>
+<tr><td><strong>Covariance</strong></td><td>How channels rise and fall together</td><td>The basis of CSP and Riemannian methods below.</td></tr>
+<tr><td><strong>Connectivity</strong></td><td>How strongly two places are linked</td><td>Volume conduction creates fake links, so use measures that allow for it.</td></tr></tbody></table></div>
+
+<h2>What a classifier does</h2>
+<p>Draw each window as a dot, using two features as the axes. A simple classifier looks for a line that separates the two colours. Real models do the same thing with more features, where you can't draw it.</p>
+<figure><p class="ft">Be the classifier <span class="sim">Simulated</span></p><div data-w="boundary"></div><figcaption>First find a good line for the training people. Then tick "Test on a new person". Every head gives different signal sizes, so the same line can fail.</figcaption></figure>
+<p>That drop is the central problem of EEG machine learning. It is called <strong>between-subject variability</strong>, and a model that still works on new people is said to <strong>generalise</strong>.</p>
+
+<h2>The main families of models</h2>
+<div class="tw"><table><thead><tr><th>Family</th><th>Idea in one line</th><th>Good when</th></tr></thead><tbody>
+<tr><td><strong>Logistic regression, LDA</strong></td><td>Draw one straight boundary</td><td>You have little data and want to explain the result</td></tr>
+<tr><td><strong>SVM</strong></td><td>Find the boundary with the widest gap</td><td>Small to medium data</td></tr>
+<tr><td><strong>Random forest, boosting</strong></td><td>Many small yes/no trees vote</td><td>Mixed features</td></tr>
+<tr><td><strong>CSP</strong></td><td>Find channel mixes whose power differs most between two classes</td><td>Imagined movement</td></tr>
+<tr><td><strong>Riemannian</strong></td><td>Compare whole covariance matrices with a distance made for their curved space</td><td>Strong classical choice with several channels</td></tr>
+<tr><td><strong>CNN, such as EEGNet</strong></td><td>Learn time filters and channel mixes from raw EEG</td><td>More data; works across several BCI tasks</td></tr>
+<tr><td><strong>Transformer</strong></td><td>Let every moment look at every other moment</td><td>A lot of data</td></tr>
+<tr><td><strong>Foundation model</strong></td><td>Pre-trained on huge mixed EEG, then adapted to your task</td><td>An active research area; test it against simple models</td></tr></tbody></table></div>
+<ul><li><strong>Riemannian example:</strong> in the 2012 paper, the best version raised mean accuracy from 65.1% to 70.2% on a public dataset with four kinds of imagined movement [1].</li><li><strong>EEGNet example:</strong> a compact network that performed about as well as task-specific methods across four BCI tasks when training data was limited [2].</li></ul>
+<p><strong>Deep learning does not win automatically.</strong> EEG datasets are small compared with image datasets. A review of 154 deep learning EEG papers also found that most would be hard or impossible to reproduce, because data or code was missing [3]. So always include a simple baseline.</p>
+
+<h2>Overfitting</h2>
+<p>A student who memorises last year's answers does well on last year's paper and badly on a new one. A model does the same thing when it is too flexible for the amount of data. That is <strong>overfitting</strong>.</p>
+<p>The sign is a high score on training data and a much lower one on new data. Common cures are more people, simpler models, <strong>regularisation</strong> (a penalty for complicated rules) and <strong>early stopping</strong> (stop training when a separate validation group stops improving).</p>
+<div class="pairs"><div class="pair"><div><b>Plain words</b>Settings you choose before training</div><div><b>Proper term</b><strong>Hyperparameters</strong>Tune them on validation data, never on the test set.</div></div>
+<div class="pair"><div><b>Plain words</b>A simple method that your new one must beat</div><div><b>Proper term</b><strong>Baseline</strong></div></div>
+<div class="pair"><div><b>Plain words</b>A short recording to adjust the model to one person</div><div><b>Proper term</b><strong>Calibration</strong></div></div>
+<div class="pair"><div><b>Plain words</b>Making extra training examples by slightly changing real ones</div><div><b>Proper term</b><strong>Data augmentation</strong>Apply it to training data only.</div></div></div>
+
+<h2>What did the model really use?</h2>
+<p>A right answer can come from a wrong reason. Ways to check:</p>
+<ul><li><strong>Ablation:</strong> remove something, such as the forehead channels or gamma, and see what changes.</li><li><strong>Artifact-only test:</strong> train on just the eye or muscle signal. If it scores as well as EEG, be suspicious.</li><li><strong>Feature maps:</strong> see which channels and bands matter. Forehead delta suggests blinks, and temple gamma suggests muscle.</li></ul>
+<p>These checks have limits too. Frontal channels carry both eye and brain signals, so a drop after removing them doesn't prove which one was used.</p>
+
+<div class="say"><h3>Say it in a pitch</h3><p>"We start with a simple, explainable model as a baseline, and only use a more complex one if it does better on people it has never seen."</p><p class="careful">"We use AI" says nothing to an expert. Say what goes in, what comes out, and who it was tested on.</p></div>
+
+<h2>Common mistakes</h2><div class="oops"><ul><li>Skipping the simple baseline.</li><li>Trying 30 models and reporting only the best one.</li><li>Scaling features using all data before splitting. The test people then leak into training.</li><li>Normalising each recording on its own when each recording has just one label. This can remove the effect, or leak the answer, depending on the design.</li><li>Believing an explanation map without testing it.</li></ul></div>
+
+<h2>Test yourself</h2>
+<details class="q"><summary>8 channels and 4 bands. How many band-power features?</summary><div>8 × 4 = 32.</div></details>
+<details class="q"><summary>Training accuracy is 99%, new-person accuracy is 58%. What's going on?</summary><div>Overfitting. The model learned details of the training people that don't carry over to new people.</div></details>
+<details class="q"><summary>What is the difference between classical machine learning and deep learning on EEG?</summary><div>In the classical way you design the features and the model learns the rule. In deep learning the network learns both from the raw or lightly cleaned signal.</div></details>
+<details class="q"><summary>Why keep a simple baseline?</summary><div>Without it you can't tell whether the complex model adds anything. If logistic regression does as well, the complexity isn't earning its place.</div></details>
+<details class="q"><summary>The model fails when you remove forehead channels. Did it use eye signals?</summary><div>Maybe. The forehead carries both eye and frontal brain activity. You'd need more tests, such as using the eye signal alone or removing only the eye part.</div></details>
+
+<h2>Sources</h2><ol class="src"><li>Barachant A et al. (2012). Multiclass brain-computer interface classification by Riemannian geometry. <em>IEEE Trans Biomed Eng</em>. <a href="https://doi.org/10.1109/tbme.2011.2172210">doi</a> (abstract read)</li><li>Lawhern VJ et al. (2018). EEGNet. <em>J Neural Eng</em>. <a href="https://doi.org/10.1088/1741-2552/aace8c">doi</a> (abstract read)</li><li>Roy Y et al. (2019). Deep learning-based electroencephalography analysis: a systematic review. <em>J Neural Eng</em>. <a href="https://doi.org/10.1088/1741-2552/ab260c">doi</a> (abstract read)</li><li>Lotte F et al. (2018). A review of classification algorithms for EEG-based brain-computer interfaces: a 10 year update. <em>J Neural Eng</em>. <a href="https://doi.org/10.1088/1741-2552/aab2f2">doi</a>. The best single paper to read after this chapter.</li></ol>
+<noscript><p>The moving figures and chapter menu need JavaScript.</p></noscript>
+</main>
+</div>
+</body>
+</html>

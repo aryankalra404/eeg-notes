@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electrodes, positions and reference · EEG from zero</title>
+<meta name="description" content="To compare your recording with anyone else's, you must put sensors in agreed places. You must also know what each number is measured against.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a6a70'/%3E%3Cpath d='M3 17h5l3-9 5 17 4-13 3 5h6' fill='none' stroke='white' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+<script src="assets/widgets.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="side"></header>
+<main id="main">
+<p class="meta">Chapter 2 · about 25 minutes with the figures and questions</p>
+<h1>Electrodes, positions and reference</h1>
+<p class="lead">To compare your recording with anyone else's, you must put sensors in agreed places. You must also know what each number is measured against.</p>
+
+<h2>What an electrode does</h2>
+<p>An <strong>electrode</strong> is a small piece of metal that touches your skin and passes the voltage to an amplifier. Skin, hair and dry air are poor conductors, so most systems add something wet between metal and skin.</p>
+<div class="tw"><table><thead><tr><th>Type</th><th>What touches you</th><th>Good</th><th>Bad</th></tr></thead><tbody><tr><td><strong>Gel</strong></td><td>Salty gel</td><td>Very stable. Common in labs.</td><td>Slow to set up, and you need to wash your hair.</td></tr><tr><td><strong>Saline</strong></td><td>A felt pad soaked in salt water</td><td>Quick and cleaner.</td><td>Dries out during long sessions.</td></tr><tr><td><strong>Dry</strong></td><td>Metal or rubber pins</td><td>Fastest.</td><td>More noise, more trouble with movement and hair.</td></tr></tbody></table></div>
+<div class="pairs"><div class="pair"><div><b>Plain words</b>How hard it is for the signal to pass from skin to electrode</div><div><b>Proper term</b><strong>Impedance</strong>Measured in kilo-ohms (kΩ). Lower is better.</div></div></div>
+<p>High impedance raises slow noise, especially in warm and humid rooms, because sweat changes the skin voltage [1]. Keep that in mind when you record in hot weather.</p>
+
+<h2>The map of the head</h2>
+<p>Heads differ in size, so nobody uses fixed centimetres. Instead you measure from the dent above the nose (<strong>nasion</strong>) to the bump at the back of the skull (<strong>inion</strong>), and place electrodes at 10% or 20% steps of that distance. You do the same from ear to ear. This is the <strong>international 10-20 system</strong> [2].</p>
+<p>The names follow two rules:</p>
+<ul><li><strong>Letters give the area.</strong> Fp: forehead, F: frontal, C: central, T: temporal, P: parietal, O: occipital (back). Two letters mean "between", so FC is between frontal and central.</li><li><strong>Numbers give the side.</strong> Odd is left, even is right, z is the middle. Bigger numbers are further from the middle.</li></ul>
+<figure><p class="ft">Tap any position</p><div data-w="headmap"></div><figcaption>The head seen from above with the nose at the top. Positions are simplified. Older papers write T3, T4, T5 and T6 for T7, T8, P7 and P8.</figcaption></figure>
+<div class="ex"><h3>Worked example: decode a name</h3><p>Take <strong>F8</strong>. F means frontal. 8 is even, so it is on the right. 8 is a large number, so it is far from the middle. F8 is therefore the right side of the forehead, near the temple.</p><p>Now try <strong>O1</strong> before reading on. O is the back of the head, 1 is odd so left, and small so near the middle: back of the head, just left of centre.</p></div>
+
+<h2>Every channel is a difference</h2>
+<p>Voltage is always measured <em>between two points</em>. It is like height: "20 metres tall" makes sense only if you say from where. In EEG the "from where" is the <strong>reference</strong>.</p>
+<div class="formula">channel value = voltage at the electrode − voltage at the reference</div>
+<p>This has one big advantage. Noise that reaches both points equally cancels out. It also has one big risk: if the reference is bad, every channel is bad.</p>
+<figure><p class="ft">Good and bad references <span class="sim">Simulated</span></p><div data-w="reference"></div><figcaption>Raise the hum: it hits all electrodes, so subtraction removes it. Then raise the bad contact: that noise exists only at the reference, so subtraction pushes it into every channel.</figcaption></figure>
+
+<div class="pairs"><div class="pair"><div><b>Plain words</b>The point you measure everything against</div><div><b>Proper term</b><strong>Reference electrode</strong></div></div>
+<div class="pair"><div><b>Plain words</b>An extra contact that keeps the body and the amplifier at a similar level</div><div><b>Proper term</b><strong>Ground</strong>Some systems use an active pair called <strong>CMS/DRL</strong> that does the reference and ground jobs and cancels shared noise.</div></div>
+<div class="pair"><div><b>Plain words</b>Cancelling noise that is the same at both points</div><div><b>Proper term</b><strong>Common-mode rejection</strong></div></div>
+<div class="pair"><div><b>Plain words</b>The chosen way of pairing up electrodes for viewing</div><div><b>Proper term</b><strong>Montage</strong>Referential: all against one point. Bipolar: each against its neighbour.</div></div></div>
+
+<h2>Which reference should you use?</h2>
+<div class="tw"><table><thead><tr><th>Reference</th><th>Idea</th><th>Watch out for</th></tr></thead><tbody><tr><td><strong>Mastoid</strong></td><td>The bone behind the ear, with less brain signal</td><td>Still picks up some temporal activity and neck muscle.</td></tr><tr><td><strong>Common average</strong></td><td>Subtract the mean of all channels</td><td>Works best with many channels spread over the head. With few channels, one blink leaks into all of them.</td></tr><tr><td><strong>Bipolar</strong></td><td>Subtract a neighbour</td><td>Shows local changes, but removes activity both share.</td></tr></tbody></table></div>
+<p>There is no perfect reference, because no point on the body has zero voltage. What matters is that you choose one, say which one, and use the same one when you compare recordings.</p>
+<div class="ex"><h3>Worked example: the same brain, different numbers</h3><p>At one moment F3 is 30 µV, O1 is 10 µV and the mastoid is 5 µV against some far point.</p><div class="formula">Mastoid reference: F3 = 30 − 5 = 25 µV, O1 = 10 − 5 = 5 µV<br>O1 as reference: &nbsp;&nbsp;F3 = 30 − 10 = 20 µV, O1 = 0 µV</div><p>Nothing changed in the brain. Only the zero point moved. So a paper that gives amplitudes without naming the reference is leaving out something you need.</p></div>
+
+<h2>How many electrodes do you need?</h2>
+<p>A standard clinical EEG uses about 19 recording electrodes, and research caps can have up to 256 [3]. More channels help you locate activity and separate noise. Fewer channels mean a headset that is quicker, cheaper and more comfortable.</p>
+<p>So the right question is "which places does my question need?" If you study alpha waves at the back of the head, two forehead sensors are the wrong tool, however good they are.</p>
+
+<div class="say"><h3>Say it in a pitch</h3><p>"We place sensors using the international 10-20 system, the same map hospitals and labs use, so our recordings can be compared with published work."</p><p class="careful">If someone asks "why so few channels?", name the question, the places it needs, and what you give up. For example: "Fewer sensors make it easy to wear. The cost is that we can't locate activity precisely, so we don't claim to."</p></div>
+
+<h2>Common mistakes</h2><div class="oops"><ul><li>Forgetting to report the reference.</li><li>Using the common average with only a few channels, or channels all in one place.</li><li>Thinking F3 records "only the left frontal lobe". Volume conduction blends in other areas.</li><li>Comparing your amplitudes with a paper that used a different reference.</li><li>Trusting a signal before checking contact. A loose electrode still draws a line, and the line can look like EEG.</li></ul></div>
+
+<h2>Test yourself</h2>
+<details class="q"><summary>Where is P4?</summary><div>Parietal, the upper back of the head. 4 is even, so it's on the right, at a middle distance from the centre line.</div></details>
+<details class="q"><summary>Why percentages instead of centimetres?</summary><div>Heads have different sizes. Percentages put the electrode over about the same brain area in everyone.</div></details>
+<details class="q"><summary>All channels suddenly show the same noise. What do you check first?</summary><div>The reference. It is subtracted from every channel, so a poor contact there spreads everywhere.</div></details>
+<details class="q"><summary>Why does mains hum often cancel out, while a blink doesn't?</summary><div>Hum reaches all electrodes and the reference almost equally, so subtraction removes most of it. A blink is much stronger at the front than at the reference.</div></details>
+<details class="q"><summary>Someone says their reference is "electrically neutral". What's wrong?</summary><div>No place on the body is truly neutral. Some are just quieter. The choice must be stated and kept the same.</div></details>
+
+<h2>Sources</h2><ol class="src"><li>Kappenman ES, Luck SJ (2010). The effects of electrode impedance on data quality and statistical significance in ERP recordings. <em>Psychophysiology</em>. <a href="https://doi.org/10.1111/j.1469-8986.2010.01009.x">doi</a> (abstract read)</li><li>Klem GH et al. (1999). The ten-twenty electrode system of the International Federation. <em>Electroencephalogr Clin Neurophysiol Suppl</em> 52. See also Wikipedia, <a href="https://en.wikipedia.org/wiki/10%E2%80%9320_system_(EEG)">10-20 system</a>.</li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Electroencephalography">Electroencephalography</a>, sections on method and montage.</li><li>The table of reference types is standard practice. The COBIDAS MEEG guidelines say what to report: Pernet C et al. (2020), <em>Nat Neurosci</em>. <a href="https://doi.org/10.1038/s41593-020-00709-0">doi</a></li></ol>
+<noscript><p>The moving figures and chapter menu need JavaScript.</p></noscript>
+</main>
+</div>
+</body>
+</html>

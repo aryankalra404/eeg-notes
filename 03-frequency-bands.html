@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waves, bands and ERPs · EEG from zero</title>
+<meta name="description" content="A raw EEG line looks like a scribble. There are two classic ways to make sense of it: ask which rhythms are inside, or average the brain's response to an event.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a6a70'/%3E%3Cpath d='M3 17h5l3-9 5 17 4-13 3 5h6' fill='none' stroke='white' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+<script src="assets/widgets.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="side"></header>
+<main id="main">
+<p class="meta">Chapter 3 · about 30 minutes with the figures and questions</p>
+<h1>Waves, bands and ERPs</h1>
+<p class="lead">A raw EEG line looks like a scribble. There are two classic ways to make sense of it: ask which rhythms are inside, or average the brain's response to an event.</p>
+
+<h2>Frequency: how fast a wave repeats</h2>
+<p><strong>Frequency</strong> is the number of full waves in one second, measured in <strong>hertz (Hz)</strong>. Ten waves per second is 10 Hz. <strong>Amplitude</strong> is how tall the wave is. <strong>Phase</strong> is where in its cycle the wave is at a given moment.</p>
+<p>Real EEG is many rhythms playing at once, like several instruments in one recording. Scientists group the frequencies into <strong>bands</strong>.</p>
+<figure><p class="ft">Mix your own EEG <span class="sim">Simulated</span></p><div data-w="bands"></div><figcaption>The top line is what you record. The lower shape is the spectrum, which separates the mix again. The presets are simplified examples, not measurements.</figcaption></figure>
+
+<div class="tw"><table><thead><tr><th>Band</th><th>About</th><th>Often stronger when</th><th>Be careful</th></tr></thead><tbody>
+<tr><td><strong>Delta</strong> δ</td><td>0.5 to 4 Hz</td><td>Deep sleep</td><td>Slow eye movement, sweat and body movement land here too.</td></tr>
+<tr><td><strong>Theta</strong> θ</td><td>4 to 8 Hz</td><td>Drowsiness; mental effort at the front middle</td><td>The same band rises for being sleepy <em>and</em> for working hard.</td></tr>
+<tr><td><strong>Alpha</strong> α</td><td>8 to 13 Hz</td><td>Relaxed with eyes closed, at the back</td><td>Closing the eyes changes it more than most mental tasks do.</td></tr>
+<tr><td><strong>Beta</strong> β</td><td>13 to 30 Hz</td><td>Alert, active states</td><td>Muscle activity overlaps heavily.</td></tr>
+<tr><td><strong>Gamma</strong> γ</td><td>above 30 Hz</td><td>Linked with some thinking and sensing tasks</td><td>On the scalp it is mostly muscle unless proven otherwise.</td></tr></tbody></table></div>
+<p>The exact edges differ between papers. Some end alpha at 12 Hz and others at 13. Always state the edges you used.</p>
+
+<h2>See alpha for yourself</h2>
+<p>This is the first thing to try with any headset, because it is a real and reliable brain signal. Close your eyes for 20 seconds, then open them for 20 seconds. Alpha at the back of the head should grow and shrink.</p>
+<figure><p class="ft">Eyes open and closed <span class="sim">Simulated</span></p><div data-w="eyes"></div><figcaption>If your own recording doesn't show this at O1 and O2, check the contact first. A few healthy people have weak alpha, so one missing result is not proof of a broken headset.</figcaption></figure>
+
+<div class="pairs"><div class="pair"><div><b>Plain words</b>How strong one range of rhythms is</div><div><b>Proper term</b><strong>Band power</strong>Usually in µV². Power is amplitude squared, so twice the height is four times the power.</div></div>
+<div class="pair"><div><b>Plain words</b>A chart of strength at each frequency</div><div><b>Proper term</b><strong>Power spectral density (PSD)</strong>In µV²/Hz. <strong>Welch's method</strong> estimates it by averaging several short pieces.</div></div>
+<div class="pair"><div><b>Plain words</b>The maths that splits a mixed wave into pure rhythms</div><div><b>Proper term</b><strong>Fourier transform (FFT)</strong></div></div>
+<div class="pair"><div><b>Plain words</b>One band's share of the total</div><div><b>Proper term</b><strong>Relative band power</strong>It helps when people differ in overall signal size.</div></div></div>
+
+<div class="ex"><h3>Worked example: absolute and relative power</h3><p>Person A has 20 µV² of alpha out of 50 total. Person B has 40 µV² out of 200 total.</p><div class="formula">A: 20 ÷ 50 = 0.40, so 40% alpha<br>B: 40 ÷ 200 = 0.20, so 20% alpha</div><p>B has more alpha in absolute terms and less in relative terms. Both sentences are true. B may simply have a thinner skull or better contact, so decide which measure fits your question before you see the result.</p></div>
+
+<h2>Not every bump is a rhythm</h2>
+<p>Every EEG spectrum slopes down: slow frequencies are strong and fast ones are weak. This background slope is called the <strong>aperiodic</strong> or <strong>1/f</strong> component. A real rhythm is a <em>bump sitting on top</em> of the slope.</p>
+<p>If the whole slope shifts, every band's power changes even though no rhythm changed. Ordinary band power mixes the two up, and there are tools to separate them [1].</p>
+<p>People also differ. One person's alpha may peak at 9 Hz and another's at 11. Klimesch suggested setting bands around each person's own alpha peak for this reason [2].</p>
+
+<h2>Sampling: how often you look</h2>
+<p>A computer can't store a smooth line. It takes quick readings, called <strong>samples</strong>. The <strong>sampling rate</strong> is how many it takes each second. At 128 Hz you get one sample about every 7.8 milliseconds, and at 256 Hz one every 3.9 milliseconds.</p>
+<p>You need more than two samples per wave. So the highest frequency you can measure is half the sampling rate. This limit is the <strong>Nyquist frequency</strong>.</p>
+<figure><p class="ft">What happens when you sample too slowly</p><div data-w="sampling"></div><figcaption>Set the rate to 64 and the wave to 60 Hz. The dots trace a slow wave that does not exist. Devices prevent this by filtering out fast signals <em>before</em> sampling.</figcaption></figure>
+<div class="pairs"><div class="pair"><div><b>Plain words</b>A fast wave pretending to be a slow one</div><div><b>Proper term</b><strong>Aliasing</strong></div></div></div>
+
+<h2>The other view: responses to events</h2>
+<p>Play someone a beep. Their brain responds within a fraction of a second, but the response is only a few microvolts and hides inside ordinary EEG. The trick is to repeat. Play 100 beeps, cut out the piece after each one, and average them. Random activity cancels, and the response stays.</p>
+<figure><p class="ft">Find the hidden response <span class="sim">Simulated</span></p><div data-w="erp"></div><figcaption>Noise shrinks with the square root of the number of repeats. Going from 25 to 100 repeats halves it. The scale is simplified.</figcaption></figure>
+<div class="pairs"><div class="pair"><div><b>Plain words</b>The brain's average response to an event</div><div><b>Proper term</b><strong>Event-related potential (ERP)</strong></div></div>
+<div class="pair"><div><b>Plain words</b>A bump about a third of a second after something rare or important</div><div><b>Proper term</b><strong>P300</strong>P for positive, 300 for about 300 milliseconds.</div></div></div>
+<p>ERPs need exact timing: you must know the millisecond each beep played. Rhythms don't, so they suit long, continuous tasks such as working, driving or resting.</p>
+
+<h2>Real evidence: mental effort</h2>
+<p>A 2022 meta-analysis pooled 24 studies with 723 people. When mental workload rose, theta power rose (effect size g = 0.68), beta rose (0.50) and alpha fell a little (−0.25). The authors called frontal theta the best single index, and said alpha and beta were less straightforward [3].</p>
+<p>An <strong>effect size</strong> of 0.68 is medium: clear on average across a group, but with a lot of overlap between people. So it doesn't mean you can read one person's effort from one number.</p>
+
+<div class="say"><h3>Say it in a pitch</h3><p>"Brain activity contains rhythms at different speeds. We measure how strong each one is, and how it changes for the same person over time."</p><p class="careful">Don't say "alpha means calm" or "beta means focus". Say "alpha is <em>often</em> higher when people relax with their eyes closed". One band never equals one feeling.</p></div>
+
+<h2>Common mistakes</h2><div class="oops"><ul><li>Treating a band as a mood. The same band has many causes.</li><li>Comparing eyes-closed rest with an eyes-open task. You may only be measuring the eyes.</li><li>Reporting gamma from a cheap headset as "higher thinking".</li><li>Using a 1-second window to measure delta. Slow waves need longer windows.</li><li>Choosing band edges after seeing which ones work.</li></ul></div>
+
+<h2>Test yourself</h2>
+<details class="q"><summary>A wave repeats 6 times per second. What is its frequency and band?</summary><div>6 Hz, which is theta.</div></details>
+<details class="q"><summary>Your device samples at 128 Hz. What is the highest frequency it can represent?</summary><div>Below 64 Hz, the Nyquist frequency. In practice it is lower, because the device filters before that point.</div></details>
+<details class="q"><summary>The amplitude of alpha doubles. What happens to alpha power?</summary><div>It becomes four times larger, because power is amplitude squared.</div></details>
+<details class="q"><summary>Why do we average many trials for an ERP?</summary><div>The response is the same each time while the background is random. Averaging keeps the first and cancels the second. Noise falls with the square root of the number of trials.</div></details>
+<details class="q"><summary>Theta went up in your user. Why can't you say "they're concentrating"?</summary><div>Theta also rises with drowsiness, and eye movement can add slow activity. You need context, other signals and the person's own baseline.</div></details>
+
+<h2>Sources</h2><ol class="src"><li>Donoghue T et al. (2020). Parameterizing neural power spectra into periodic and aperiodic components. <em>Nat Neurosci</em>. <a href="https://doi.org/10.1038/s41593-020-00744-x">doi</a> (abstract read)</li><li>Klimesch W (1999). EEG alpha and theta oscillations reflect cognitive and memory performance. <em>Brain Res Rev</em>. <a href="https://doi.org/10.1016/s0165-0173(98)00056-3">doi</a> (abstract read)</li><li>Chikhi S, Matton N, Blanchet S (2022). EEG power spectral measures of cognitive workload: a meta-analysis. <em>Psychophysiology</em>. <a href="https://doi.org/10.1111/psyp.14009">doi</a> (abstract read)</li><li>Band descriptions: Wikipedia, <a href="https://en.wikipedia.org/wiki/Electroencephalography">Electroencephalography</a>. The warnings on muscle and gamma are covered with sources in chapter 4.</li></ol>
+<noscript><p>The moving figures and chapter menu need JavaScript.</p></noscript>
+</main>
+</div>
+</body>
+</html>

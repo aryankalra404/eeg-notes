@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading results · EEG from zero</title>
+<meta name="description" content="&quot;We got 70%.&quot; Is that good? You can't tell until you know what guessing gives, how many people were tested and how much the number could move.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a6a70'/%3E%3Cpath d='M3 17h5l3-9 5 17 4-13 3 5h6' fill='none' stroke='white' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+<script src="assets/widgets.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="side"></header>
+<main id="main">
+<p class="meta">Chapter 8 · about 30 minutes with the figures and questions</p>
+<h1>Reading results</h1>
+<p class="lead">"We got 70%." Is that good? You can't tell until you know what guessing gives, how many people were tested and how much the number could move.</p>
+
+<h2>Accuracy can lie</h2>
+<p><strong>Accuracy</strong> is the share of answers that are right. Now imagine 90 rest windows and 10 task windows. A lazy model that always says "rest" gets 90%, and has learned nothing.</p>
+<p><strong>Balanced accuracy</strong> fixes this. Work out the share correct for each class on its own, then average them. The lazy model gets 100% on rest, 0% on task, so 50%: the same as guessing.</p>
+<figure><p class="ft">Accuracy against balanced accuracy</p><div data-w="metrics"></div><figcaption>Dashed line: 50%. Press the last button to see the lazy model. The table of right and wrong answers is called a confusion matrix.</figcaption></figure>
+<div class="pairs"><div class="pair"><div><b>Plain words</b>Of the real "yes" cases, how many did we catch?</div><div><b>Proper term</b><strong>Sensitivity</strong>Also called recall.</div></div>
+<div class="pair"><div><b>Plain words</b>Of the real "no" cases, how many did we correctly leave alone?</div><div><b>Proper term</b><strong>Specificity</strong></div></div>
+<div class="pair"><div><b>Plain words</b>When we say "yes", how often are we right?</div><div><b>Proper term</b><strong>Precision</strong></div></div>
+<div class="pair"><div><b>Plain words</b>How well the model ranks yes above no, at every possible cut-off</div><div><b>Proper term</b><strong>ROC AUC</strong>0.5 is guessing, 1.0 is perfect.</div></div></div>
+<div class="ex"><h3>Worked example: a screening tool in real life</h3><p>A tool has 90% sensitivity and 90% specificity. You test 1,000 people, and 50 really have the condition.</p><div class="formula">caught correctly: 50 × 0.90 = 45<br>false alarms: 950 × 0.10 = 95<br>precision: 45 ÷ (45 + 95) = 32%</div><p>So only about one in three alarms is real, although the tool is "90% accurate". When a condition is uncommon, false alarms add up. Doctors know this and will ask.</p></div>
+
+<h2>Could it be luck?</h2>
+<p>Flip a coin 20 times and you may get 14 heads. Nothing special happened. A model that only guesses also gets lucky sometimes, and more easily when the test is small.</p>
+<figure><p class="ft">How far can pure guessing go?</p><div data-w="chance"></div><figcaption>Exact results for a two-class problem with equal classes. Each test item must be independent. Windows from the same person are not.</figcaption></figure>
+<p>Researchers showed this with random noise: a classifier on small samples can reach 70% or more on data that contains nothing at all [1].</p>
+<div class="pairs"><div class="pair"><div><b>Plain words</b>The score you'd get by guessing</div><div><b>Proper term</b><strong>Chance level</strong>50% for two equal classes, 25% for four.</div></div>
+<div class="pair"><div><b>Plain words</b>If nothing real were going on, how often would we see a result at least this strong?</div><div><b>Proper term</b><strong>p-value</strong>Below 0.05 is often called "statistically significant".</div></div>
+<div class="pair"><div><b>Plain words</b>Shuffle the labels many times to see what luck alone gives</div><div><b>Proper term</b><strong>Permutation test</strong></div></div></div>
+<h3>What a p-value is not</h3>
+<ul><li>It is <strong>not</strong> the chance that your idea is wrong.</li><li>It does <strong>not</strong> tell you how big or useful the effect is.</li><li>p above 0.05 does <strong>not</strong> prove that two things are equal. You may just have too little data.</li></ul>
+
+<h2>How sure are we about the number?</h2>
+<p>If you tested another group of people, the score would change. A <strong>confidence interval (CI)</strong> shows a believable range. "70%, 95% CI 60 to 78" is far more useful than "70%".</p>
+<p>The number of <em>people</em> decides how wide it is, not the number of windows:</p>
+<div class="tw"><table><thead><tr><th>Right answers</th><th>Score</th><th>95% interval</th><th>Meaning</th></tr></thead><tbody><tr><td>14 of 20 people</td><td>70%</td><td>48% to 86%</td><td>Can't rule out guessing</td></tr><tr><td>70 of 100 people</td><td>70%</td><td>60% to 78%</td><td>Better than guessing, size unclear</td></tr></tbody></table></div>
+<p>Varoquaux points out that cross-validation on 100 samples comes with error bars of around ±10%, and that the usual spread between folds makes it look smaller than it is [2].</p>
+<p><strong>Standard deviation and standard error</strong> get mixed up a lot. Standard deviation says how different people are from each other. Standard error says how unsure you are about the average. The second is always smaller, so check which one a paper's error bars show.</p>
+
+<h2>Is model A better than model B?</h2>
+<ul><li><strong>Compare on the same people</strong>, person by person. This is a <strong>paired test</strong>. The Wilcoxon signed-rank test is a common choice.</li><li><strong>Correct for many comparisons.</strong> Test 20 useless models at 0.05 and on average one will look "significant" by luck. <strong>Holm</strong> and <strong>Bonferroni</strong> corrections handle this.</li><li><strong>Report the size</strong>, not just the p-value. A 0.3 point gain can be significant and still useless.</li><li><strong>Run several random seeds</strong> and report all of them, never just the best.</li></ul>
+
+<h2>How to read a paper in five minutes</h2>
+<ol><li>How many people? (not windows)</li><li>Was the split by person?</li><li>What is chance level, and are the classes balanced?</li><li>Is there an interval, or just one number?</li><li>What simple baseline did they beat?</li><li>What differed between conditions besides the brain? Think of eyes, muscles, rooms and time.</li></ol>
+
+<div class="say"><h3>Say it in a pitch</h3><p>"On people the model had never seen, balanced accuracy was X percent, with a 95% confidence interval from Y to Z, tested on N people."</p><p class="careful">Put your own real numbers in. If you don't have them yet, say: "We haven't validated that yet. Here is the study we plan." Honest is safer than impressive.</p></div>
+
+<h2>Common mistakes</h2><div class="oops"><ul><li>Reporting plain accuracy with unequal classes.</li><li>Counting windows as if they were people. 2,000 windows from 10 people is a 10-person study.</li><li>Saying "no difference" when p is above 0.05.</li><li>Hiding the models or seeds that did badly.</li><li>Showing an accuracy axis that starts at 60% so a small gain looks huge.</li></ul></div>
+
+<h2>Test yourself</h2>
+<details class="q"><summary>A model gets 80% on rest and 60% on task. What is its balanced accuracy?</summary><div>(80 + 60) ÷ 2 = 70%.</div></details>
+<details class="q"><summary>Explain a p-value of 0.03 in plain words.</summary><div>If there were really no effect, we'd see a result at least this strong about 3 times in 100. It isn't a 97% chance of being right.</div></details>
+<details class="q"><summary>A study has 8 people and 10,000 windows. Is it a big study?</summary><div>No. For claims about new people it has 8 independent cases.</div></details>
+<details class="q"><summary>Method A beats B with p = 0.14. Can you say they're equal?</summary><div>No. You can say the data don't show a clear difference. Give the size of the difference and its interval.</div></details>
+<details class="q"><summary>Why might a "90% accurate" screening test give mostly false alarms?</summary><div>If few people have the condition, 10% of a very large healthy group can outnumber the real cases caught.</div></details>
+
+<h2>Sources</h2><ol class="src"><li>Combrisson E, Jerbi K (2015). Exceeding chance level by chance. <em>J Neurosci Methods</em>. <a href="https://doi.org/10.1016/j.jneumeth.2015.01.010">doi</a> (abstract read)</li><li>Varoquaux G (2018). Cross-validation failure: small sample sizes lead to large error bars. <em>NeuroImage</em>. <a href="https://doi.org/10.1016/j.neuroimage.2017.06.061">doi</a> (abstract read)</li><li>The intervals in the table are Wilson intervals calculated for these notes. The guessing chart uses the exact binomial formula.</li></ol>
+<noscript><p>The moving figures and chapter menu need JavaScript.</p></noscript>
+</main>
+</div>
+</body>
+</html>
